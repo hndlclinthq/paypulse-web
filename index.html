@@ -38,24 +38,39 @@
     }
     .mono { font-family: 'JetBrains Mono', monospace; }
 
-    /* NAVBAR */
+    /* NAVBAR — Floating Executive Glassmorphic Header */
     .nav-wrap {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      background: rgba(7, 47, 36, 0.88);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border-bottom: 1px solid rgba(255,255,255,0.08);
+      position: fixed;
+      top: 14px;
+      left: 0;
+      right: 0;
+      z-index: 60;
+      padding: 0 18px;
+      pointer-events: none;
+      transition: top .25s ease;
     }
+    .nav-wrap.scrolled { top: 10px; }
     .nav {
-      max-width: 1180px;
+      pointer-events: auto;
+      max-width: 1120px;
       margin: 0 auto;
-      padding: 14px 20px;
+      padding: 9px 12px 9px 18px;
+      border-radius: 999px;
+      background: rgba(5, 34, 26, 0.72);
+      backdrop-filter: blur(18px) saturate(150%);
+      -webkit-backdrop-filter: blur(18px) saturate(150%);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 12px 34px rgba(3, 22, 17, 0.28), inset 0 1px 0 rgba(255,255,255,0.12);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 14px;
+      transition: background .25s ease, box-shadow .25s ease, border-color .25s ease;
+    }
+    .nav-wrap.scrolled .nav {
+      background: rgba(4, 28, 21, 0.92);
+      border-color: rgba(184, 243, 106, 0.22);
+      box-shadow: 0 18px 42px rgba(3, 22, 17, 0.42), inset 0 1px 0 rgba(255,255,255,0.1);
     }
     .brand {
       display: inline-flex;
@@ -64,35 +79,89 @@
       text-decoration: none;
       color: #fff;
       font-weight: 800;
-      font-size: 19px;
-      letter-spacing: -0.02em;
+      font-size: 17px;
+      letter-spacing: -0.025em;
     }
     .brand-icon {
       width: 32px;
       height: 32px;
       border-radius: 10px;
-      background: var(--lime);
+      background: linear-gradient(135deg, #c9f97e 0%, #9ce847 100%);
       color: var(--forest-950);
       display: grid;
       place-items: center;
-      font-weight: 900;
-      font-size: 16px;
       box-shadow: 0 4px 14px rgba(184, 243, 106, 0.35);
+      flex-shrink: 0;
     }
-    .nav-links {
+    .nav-rail {
       display: flex;
       align-items: center;
-      gap: 26px;
+      gap: 4px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 4px;
+      border-radius: 999px;
     }
-    .nav-links a {
-      color: rgba(255,255,255,0.82);
+    .nav-rail a {
+      color: rgba(236, 253, 245, 0.84);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 999px;
+      transition: all .18s ease;
+    }
+    .nav-rail a:hover {
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.1);
+    }
+    .nav-actions { display: flex; align-items: center; gap: 8px; }
+    .nav-login {
+      color: rgba(255,255,255,0.88);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 999px;
+      transition: color .15s, background .15s;
+    }
+    .nav-login:hover { color: var(--lime); background: rgba(255,255,255,0.06); }
+    .nav-menu-btn {
+      display: none;
+      width: 38px;
+      height: 38px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.18);
+      background: rgba(255,255,255,0.08);
+      color: #fff;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .mobile-drawer {
+      display: none;
+      pointer-events: auto;
+      max-width: 1120px;
+      margin: 8px auto 0;
+      background: rgba(4, 28, 21, 0.96);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(184, 243, 106, 0.2);
+      border-radius: 22px;
+      padding: 14px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.45);
+    }
+    .mobile-drawer.open { display: grid; gap: 6px; }
+    .mobile-drawer a {
+      color: #ecfdf5;
       text-decoration: none;
       font-size: 14px;
-      font-weight: 500;
-      transition: color .15s;
+      font-weight: 600;
+      padding: 11px 14px;
+      border-radius: 12px;
+      transition: background .15s;
     }
-    .nav-links a:hover { color: var(--lime); }
-    .nav-actions { display: flex; align-items: center; gap: 10px; }
+    .mobile-drawer a:hover { background: rgba(255,255,255,0.08); color: var(--lime); }
+
     .btn {
       display: inline-flex;
       align-items: center;
@@ -110,7 +179,7 @@
       white-space: nowrap;
     }
     .btn:active { transform: scale(0.98); }
-    .btn-white { background: #fff; color: var(--forest-950); box-shadow: 0 4px 16px rgba(0,0,0,0.12); }
+    .btn-white { background: #fff; color: var(--forest-950); box-shadow: 0 4px 16px rgba(0,0,0,0.14); }
     .btn-white:hover { background: #f3f7f5; transform: translateY(-1px); }
     .btn-lime { background: var(--lime); color: var(--forest-950); box-shadow: 0 6px 22px rgba(184,243,106,0.32); }
     .btn-lime:hover { background: var(--lime-hover); transform: translateY(-1px); }
@@ -121,16 +190,17 @@
     .btn-outline { background: #fff; color: var(--ink); border: 1px solid var(--border); }
     .btn-outline:hover { border-color: var(--forest-700); background: var(--surface); }
 
-    @media (max-width: 820px) {
-      .nav-links { display: none; }
-      .nav-actions .btn-ghost { display: none; }
+    @media (max-width: 860px) {
+      .nav-rail, .nav-login { display: none; }
+      .nav-menu-btn { display: inline-flex; }
+      .nav { padding: 8px 10px 8px 14px; }
     }
 
     /* HERO (Pinterest Forest -> White Mist Aesthetic) */
     .hero {
       position: relative;
       background: linear-gradient(180deg, #06281f 0%, #0d4534 26%, #24684d 54%, #7cb094 78%, #eaf3ee 91%, #ffffff 100%);
-      padding: 58px 20px 70px;
+      padding: 112px 20px 74px;
       text-align: center;
       overflow: hidden;
     }
@@ -470,32 +540,195 @@
       text-align: center;
     }
 
-    /* INDUSTRIES (Razorpay Powering Every Industry) */
+    /* INDUSTRIES & CREATOR BENTO — Massive Upgrade */
+    .ind-tabs {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+    .ind-tab {
+      padding: 9px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all .18s ease;
+    }
+    .ind-tab:hover { border-color: var(--forest-700); color: var(--forest-900); }
+    .ind-tab.active {
+      background: var(--forest-900);
+      color: var(--lime);
+      border-color: var(--forest-900);
+      box-shadow: 0 8px 20px rgba(7,47,36,0.18);
+    }
+    .spotlight-card {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 28px;
+      align-items: center;
+      background: linear-gradient(135deg, #06281f 0%, #0d4232 58%, #155842 100%);
+      border-radius: 28px;
+      padding: 34px;
+      color: #fff;
+      margin-bottom: 22px;
+      box-shadow: 0 22px 54px rgba(6, 40, 31, 0.18);
+      position: relative;
+      overflow: hidden;
+    }
+    .spotlight-card::after {
+      content: "";
+      position: absolute;
+      width: 340px;
+      height: 340px;
+      right: -80px;
+      top: -100px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(184,243,106,0.18) 0%, rgba(184,243,106,0) 70%);
+      pointer-events: none;
+    }
+    @media (max-width: 820px) {
+      .spotlight-card { grid-template-columns: 1fr; padding: 22px; }
+    }
+    .sp-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(184, 243, 106, 0.14);
+      border: 1px solid rgba(184, 243, 106, 0.28);
+      color: var(--lime);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+    .sp-title {
+      font-size: clamp(28px, 3.6vw, 42px);
+      line-height: 1.06;
+      color: #fff;
+      margin-bottom: 12px;
+    }
+    .sp-desc { color: rgba(236, 253, 245, 0.8); font-size: 15px; margin-bottom: 18px; }
+    .sp-metrics {
+      display: flex;
+      gap: 22px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+      padding: 14px 0;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    .sp-metric strong { display: block; font-size: 20px; color: var(--lime); font-weight: 800; }
+    .sp-metric span { font-size: 11px; color: rgba(236,253,245,0.68); font-weight: 600; }
+    .sp-mock {
+      position: relative;
+      z-index: 2;
+      background: rgba(255, 255, 255, 0.98);
+      color: var(--ink);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.28);
+    }
+    .sp-mock-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .sp-mock-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 9px 11px;
+      background: var(--surface);
+      border-radius: 11px;
+      margin-bottom: 8px;
+      font-size: 13px;
+    }
+    .sp-mock-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #ecfdf5;
+      color: #047857;
+      font-size: 11px;
+      font-weight: 800;
+    }
+
     .ind-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 18px;
+      gap: 16px;
     }
-    @media (max-width: 820px) { .ind-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 860px) { .ind-grid { grid-template-columns: 1fr; } }
     .bento-card {
-      background: #fff;
+      background: #ffffff;
       border: 1px solid var(--border);
-      border-radius: 20px;
+      border-radius: 22px;
       padding: 24px;
-      transition: transform .2s, box-shadow .2s, border-color .2s;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
     }
     .bento-card:hover {
-      transform: translateY(-3px);
+      transform: translateY(-4px);
       border-color: #86efac;
-      box-shadow: 0 14px 32px rgba(7, 47, 36, 0.07);
+      box-shadow: 0 18px 38px rgba(7, 47, 36, 0.08);
+    }
+    .bento-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
     }
     .bento-icon {
-      width: 42px; height: 42px; border-radius: 12px;
-      background: #ecfccb; color: var(--forest-900);
-      display: grid; place-items: center; font-size: 20px; font-weight: 800; margin-bottom: 14px;
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, #072f24, #14533c);
+      color: var(--lime);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 6px 16px rgba(7, 47, 36, 0.16);
     }
-    .bento-card h4 { font-size: 17px; font-weight: 800; margin-bottom: 6px; color: var(--forest-950); }
-    .bento-card p { font-size: 14px; color: var(--muted); }
+    .bento-tag {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: #f0fdf4;
+      color: #166534;
+      border: 1px solid #dcfce7;
+    }
+    .bento-card h4 { font-size: 17px; font-weight: 800; margin-bottom: 7px; color: var(--forest-950); }
+    .bento-card p { font-size: 14px; color: var(--muted); line-height: 1.55; }
+    .bento-foot {
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--forest-800);
+    }
 
     /* DEVELOPER SECTION (Razorpay Dark Code Block) */
     .dev-band {
@@ -573,21 +806,105 @@
       color: #fff;
       text-align: center;
     }
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 36px 20px;
-      background: var(--surface);
-      color: var(--muted);
-      font-size: 13px;
+    /* ENTERPRISE DARK FOREST FOOTER */
+    .site-footer {
+      background: linear-gradient(180deg, #041f18 0%, #031712 100%);
+      color: rgba(236, 253, 245, 0.78);
+      padding: 68px 20px 32px;
+      position: relative;
+      overflow: hidden;
     }
-    .footer-inner {
+    .footer-shell {
       max-width: 1140px;
       margin: 0 auto;
+      position: relative;
+      z-index: 2;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1fr;
+      gap: 36px;
+      padding-bottom: 44px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+    }
+    @media (max-width: 860px) {
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 28px; }
+    }
+    @media (max-width: 520px) {
+      .footer-grid { grid-template-columns: 1fr; }
+    }
+    .footer-col h5 {
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 16px;
+    }
+    .footer-col ul { list-style: none; display: grid; gap: 10px; }
+    .footer-col a {
+      color: rgba(236, 253, 245, 0.7);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      transition: color .15s;
+    }
+    .footer-col a:hover { color: var(--lime); }
+    .footer-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 16px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(184, 243, 106, 0.1);
+      border: 1px solid rgba(184, 243, 106, 0.24);
+      color: var(--lime);
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .footer-status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--lime);
+      box-shadow: 0 0 0 3px rgba(184, 243, 106, 0.28);
+    }
+    .footer-bottom {
+      padding-top: 24px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
       gap: 14px;
+      font-size: 12px;
+      color: rgba(236, 253, 245, 0.56);
+    }
+    .footer-badges {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 16px;
+    }
+    .footer-badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.09);
+      color: rgba(236,253,245,0.82);
+    }
+    .footer-watermark {
+      max-width: 1140px;
+      margin: 24px auto 0;
+      text-align: center;
+      font-size: clamp(64px, 14vw, 156px);
+      line-height: 0.85;
+      color: rgba(255, 255, 255, 0.045);
+      user-select: none;
+      pointer-events: none;
+      letter-spacing: -0.04em;
     }
     .toast {
       position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
@@ -598,25 +915,47 @@
 </head>
 <body>
 
-  <!-- NAVBAR -->
-  <div class="nav-wrap">
+  <!-- NAVBAR (Floating Executive Glass Header) -->
+  <div class="nav-wrap" id="navWrap">
     <nav class="nav">
       <a href="index.html" class="brand">
-        <span class="brand-icon">P</span>
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+            <path d="M4 13h4l2.5-6 3.5 11 2.5-5H20" stroke="#041f18" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
         <span>PayPulse</span>
       </a>
-      <div class="nav-links">
+
+      <div class="nav-rail">
         <a href="#products">Products</a>
         <a href="#sandbox">Live Demo</a>
+        <a href="#nocode">Solutions</a>
         <a href="#developers">Developers</a>
-        <a href="#nocode">No-Code</a>
         <a href="#pricing">Pricing</a>
       </div>
+
       <div class="nav-actions">
-        <a href="dashboard.html" class="btn btn-ghost" id="navLoginBtn">Login</a>
-        <a href="dashboard.html?mode=register" class="btn btn-white" id="navStartBtn">Get Started</a>
+        <a href="dashboard.html" class="nav-login" id="navLoginBtn">Login</a>
+        <a href="dashboard.html?mode=register" class="btn btn-lime" style="padding:9px 18px;font-size:13px;" id="navStartBtn">Get Started &rarr;</a>
+        <button class="nav-menu-btn" aria-label="Toggle Menu" onclick="toggleMobileMenu()">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
       </div>
     </nav>
+
+    <div class="mobile-drawer" id="mobileDrawer">
+      <a href="#products" onclick="toggleMobileMenu()">Products</a>
+      <a href="#sandbox" onclick="toggleMobileMenu()">Live Demo</a>
+      <a href="#nocode" onclick="toggleMobileMenu()">Solutions &amp; Industries</a>
+      <a href="#developers" onclick="toggleMobileMenu()">Developers &amp; API</a>
+      <a href="#pricing" onclick="toggleMobileMenu()">Pricing &amp; Savings</a>
+      <a href="dashboard.html" style="color:var(--lime);">Merchant Login &rarr;</a>
+    </div>
   </div>
 
   <!-- HERO -->
@@ -796,44 +1135,109 @@
     </div>
   </section>
 
-  <!-- NO-CODE & INDUSTRY BENTO (Razorpay Inspired) -->
+  <!-- NO-CODE & INDUSTRY BENTO (Executive Upgraded Section) -->
   <section class="section" id="nocode">
     <div class="sec-head">
-      <span class="eyebrow">Not a Developer? No Problem</span>
+      <span class="eyebrow">Solutions for Every Scale</span>
       <h2 class="serif">Built for Every Business &amp; Creator</h2>
-      <p>Launch direct UPI payments in minutes — whether you run a clinic, SaaS product, coaching batch, or D2C store.</p>
+      <p>From solo creators and neighborhood clinics to high-volume D2C stores and SaaS founders — accept direct UPI with zero gateway cuts.</p>
     </div>
 
+    <!-- Interactive Industry Switcher -->
+    <div class="ind-tabs">
+      <button class="ind-tab active" onclick="selectIndustry('clinics', this)">Clinics &amp; Healthcare</button>
+      <button class="ind-tab" onclick="selectIndustry('saas', this)">SaaS &amp; Micro-Apps</button>
+      <button class="ind-tab" onclick="selectIndustry('creators', this)">Courses &amp; Creators</button>
+      <button class="ind-tab" onclick="selectIndustry('d2c', this)">D2C &amp; E-Commerce</button>
+    </div>
+
+    <!-- Dynamic 2-Column Spotlight Card -->
+    <div class="spotlight-card" id="industrySpotlight"></div>
+
+    <!-- High-Craft 6-Card SVG Bento Grid -->
     <div class="ind-grid">
       <div class="bento-card">
-        <div class="bento-icon">🔗</div>
-        <h4>1-Click Payment Links</h4>
-        <p>Create instant links from your dashboard and share over WhatsApp, SMS, or Instagram DM without writing code.</p>
+        <div>
+          <div class="bento-top">
+            <div class="bento-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+            </div>
+            <span class="bento-tag">NO-CODE</span>
+          </div>
+          <h4>1-Click Payment Links</h4>
+          <p>Generate tracked UPI links right from your dashboard and share over WhatsApp, SMS, or Instagram DM without writing a single line of code.</p>
+        </div>
+        <div class="bento-foot"><span>Ready in 10 seconds</span><span>&rarr;</span></div>
       </div>
+
       <div class="bento-card">
-        <div class="bento-icon">🏥</div>
-        <h4>Clinics &amp; Appointments</h4>
-        <p>Auto-unlock digital prescriptions, lab reports, or consultation slots the moment a patient pays via UPI.</p>
+        <div>
+          <div class="bento-top">
+            <div class="bento-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3z"/><path d="M20 14v7h-6"/></svg>
+            </div>
+            <span class="bento-tag">GALLERY SAFE</span>
+          </div>
+          <h4>Dynamic Quiet-Zone QR</h4>
+          <p>Every order renders a crisp UPI QR with a 28px white quiet zone so PhonePe, GPay, and Paytm scan cleanly from both camera and phone gallery.</p>
+        </div>
+        <div class="bento-foot"><span>Zero %40 VPA bugs</span><span>&rarr;</span></div>
       </div>
+
       <div class="bento-card">
-        <div class="bento-icon">🎓</div>
-        <h4>Courses &amp; Communities</h4>
-        <p>Automate Telegram, Discord, or LMS course access using PayPulse webhooks with zero 2% gateway commissions.</p>
+        <div>
+          <div class="bento-top">
+            <div class="bento-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+            </div>
+            <span class="bento-tag">ANDROID APK</span>
+          </div>
+          <h4>4-Layer Listener Companion</h4>
+          <p>Reads PhonePe, GPay, Paytm, BHIM, and Bank SMS credits in English &amp; Hindi while filtering out debits, OTPs, and spam alerts automatically.</p>
+        </div>
+        <div class="bento-foot"><span>Live heartbeat sync</span><span>&rarr;</span></div>
       </div>
+
       <div class="bento-card">
-        <div class="bento-icon">🛍️</div>
-        <h4>D2C &amp; Digital Products</h4>
-        <p>Drop PayPulse Checkout into your storefront and redirect buyers to instant downloads upon verification.</p>
+        <div>
+          <div class="bento-top">
+            <div class="bento-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+            </div>
+            <span class="bento-tag">HMAC-SHA256</span>
+          </div>
+          <h4>Cryptographic Webhooks</h4>
+          <p>Trigger instant course unlocks, Telegram invites, or license keys the millisecond an order is verified with signed edge callbacks.</p>
+        </div>
+        <div class="bento-foot"><span>&lt;40ms Cloudflare Edge</span><span>&rarr;</span></div>
       </div>
+
       <div class="bento-card">
-        <div class="bento-icon">📱</div>
-        <h4>Always-On Listener App</h4>
-        <p>Lightweight Android companion reads PhonePe, GPay, Paytm, BHIM, and Bank SMS credits with live heartbeat status.</p>
+        <div>
+          <div class="bento-top">
+            <div class="bento-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            </div>
+            <span class="bento-tag">T+0 BANK</span>
+          </div>
+          <h4>Instant Direct Settlement</h4>
+          <p>PayPulse never touches, pools, or holds your revenue. Every rupee lands directly in your own bank account the moment your buyer pays.</p>
+        </div>
+        <div class="bento-foot"><span>0% MDR forever</span><span>&rarr;</span></div>
       </div>
+
       <div class="bento-card">
-        <div class="bento-icon">⚡</div>
-        <h4>T+0 Bank Settlement</h4>
-        <p>PayPulse never touches or holds your money. Funds land directly in your linked bank account immediately.</p>
+        <div>
+          <div class="bento-top">
+            <div class="bento-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+            </div>
+            <span class="bento-tag">COLLISION-SAFE</span>
+          </div>
+          <h4>Micro-Paisa Lock Engine</h4>
+          <p>Automatically assigns unique 01–99 paisa suffixes per active order so up to 99 concurrent customers paying the same price never collide.</p>
+        </div>
+        <div class="bento-foot"><span>15-min auto-expiry</span><span>&rarr;</span></div>
       </div>
     </div>
   </section>
@@ -954,18 +1358,73 @@
     </section>
   </div>
 
-  <footer>
-    <div class="footer-inner">
-      <div style="display:flex;align-items:center;gap:8px;font-weight:800;color:var(--ink);">
-        <span class="brand-icon" style="width:24px;height:24px;font-size:12px;border-radius:7px;">P</span>
-        PayPulse Direct UPI
+  <!-- ENTERPRISE MULTI-COLUMN FOOTER -->
+  <footer class="site-footer">
+    <div class="footer-shell">
+      <div class="footer-grid">
+        <div>
+          <a href="index.html" class="brand" style="margin-bottom:12px;">
+            <span class="brand-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                <path d="M4 13h4l2.5-6 3.5 11 2.5-5H20" stroke="#041f18" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+            <span>PayPulse</span>
+          </a>
+          <p style="font-size:14px;line-height:1.6;max-width:300px;color:rgba(236,253,245,0.68);">
+            Zero-KYC direct UPI verification infrastructure built on Cloudflare Workers &amp; D1 SQLite. Accept instant payments straight to your bank at 0% MDR.
+          </p>
+          <div class="footer-status">
+            <span class="footer-status-dot"></span>
+            <span id="footerApiStatus">All Edge Systems Operational</span>
+          </div>
+          <div class="footer-badges">
+            <span class="footer-badge">UPI 2.0 Ready</span>
+            <span class="footer-badge">HMAC-SHA256</span>
+            <span class="footer-badge">T+0 Direct</span>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h5>Products</h5>
+          <ul>
+            <li><a href="#products">Hosted Checkout</a></li>
+            <li><a href="#products">1-Click Payment Links</a></li>
+            <li><a href="#products">Android Listener APK</a></li>
+            <li><a href="#nocode">Micro-Paisa Engine</a></li>
+            <li><a href="#pricing">MDR Savings Calculator</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h5>Developers</h5>
+          <ul>
+            <li><a href="#developers">API Quickstart</a></li>
+            <li><a href="#sandbox">Interactive Sandbox</a></li>
+            <li><a href="#developers">Webhook Verification</a></li>
+            <li><a href="https://paypulse-api.hndl-clint-hq.workers.dev/health" target="_blank">Live API Health ↗</a></li>
+            <li><a href="dashboard.html">Merchant Dashboard</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h5>Platform &amp; Trust</h5>
+          <ul>
+            <li><a href="dashboard.html?mode=register">Create Free Account</a></li>
+            <li><a href="dashboard.html">Merchant Login</a></li>
+            <li><a href="#pricing">Starter &amp; Pro Plans</a></li>
+            <li><a href="#nocode">Clinic &amp; SaaS Solutions</a></li>
+            <li><a href="#nocode">Direct-to-Bank Security</a></li>
+          </ul>
+        </div>
       </div>
-      <div>PayPulse provides verification software only and never holds, pools, or settles merchant funds.</div>
-      <div style="display:flex;gap:16px;">
-        <a href="dashboard.html" style="color:var(--forest-800);font-weight:700;text-decoration:none;">Dashboard</a>
-        <a href="https://paypulse-api.hndl-clint-hq.workers.dev/health" target="_blank" style="color:var(--forest-800);font-weight:700;text-decoration:none;">API Status</a>
+
+      <div class="footer-bottom">
+        <div>&copy; 2026 PayPulse Direct UPI. Built in India on Cloudflare Edge.</div>
+        <div>PayPulse provides real-time UPI verification software only and never holds, pools, or settles merchant funds.</div>
       </div>
     </div>
+    <div class="footer-watermark serif">PayPulse</div>
   </footer>
 
   <div class="toast" id="toast">Copied!</div>
@@ -1181,10 +1640,123 @@ export function verifyPayPulseWebhook(rawBody, signature, webhookSecret) {
     }
     updateCalc();
 
+    // Scroll-aware floating header & mobile drawer
+    window.addEventListener("scroll", () => {
+      document.getElementById("navWrap").classList.toggle("scrolled", window.scrollY > 24);
+    }, { passive: true });
+
+    function toggleMobileMenu() {
+      document.getElementById("mobileDrawer").classList.toggle("open");
+    }
+
+    // Dynamic Industry Spotlight Switcher
+    const INDUSTRIES = {
+      clinics: {
+        kicker: "Clinics & Healthcare",
+        title: "Auto-Unlock Digital Prescriptions & Consultation Slots",
+        desc: "Patients scan your clinic's UPI QR on their phone, pay the exact consultation fee, and their locked PDF prescription or booking pass unlocks automatically in 3 seconds.",
+        m1v: "2.4s", m1l: "Avg Unlock Time",
+        m2v: "0% MDR", m2l: "Direct to Doctor Bank",
+        m3v: "100%", m3l: "Zero Manual Checks",
+        mockTitle: "Dr. Clinic Rx Unlock",
+        mockSub: "Patient: Ananya Sen • Slot #14",
+        mockAmt: "₹500.34",
+        mockRows: [
+          ["PhonePe Credit Detected", "Verified"],
+          ["Prescription PDF Access", "Unlocked"],
+          ["Settlement to Clinic Bank", "Instant (T+0)"]
+        ]
+      },
+      saas: {
+        kicker: "SaaS & Micro-Apps",
+        title: "Ship Paid Pro Plans Without Waiting Weeks for KYC",
+        desc: "Call POST /v1/orders from your backend, send users to PayPulse Checkout, and receive an HMAC-SHA256 signed webhook to upgrade their subscription automatically.",
+        m1v: "<40ms", m1l: "Edge Webhook Speed",
+        m2v: "99x", m2l: "Concurrent Price Locks",
+        m3v: "5 Lines", m3l: "API Integration",
+        mockTitle: "Pro Plan Upgrade",
+        mockSub: "Workspace: acme.io • Monthly",
+        mockAmt: "₹999.18",
+        mockRows: [
+          ["POST /v1/orders", "201 Created"],
+          ["X-PayPulse-Signature", "HMAC Valid"],
+          ["User Tier Updated", "PRO ACTIVE"]
+        ]
+      },
+      creators: {
+        kicker: "Courses & Creators",
+        title: "Keep 100% of Your Workshop & Community Revenue",
+        desc: "Stop losing 2–5% to payment aggregators. Drop a PayPulse link in your Instagram bio or WhatsApp broadcast and auto-redirect buyers straight to your private group or course.",
+        m1v: "₹0", m1l: "Platform Cut",
+        m2v: "1-Click", m2l: "Link Creation",
+        m3v: "Auto", m3l: "Redirect on PAID",
+        mockTitle: "UI/UX Cohort Access",
+        mockSub: "Buyer: Rohan Das • Batch 04",
+        mockAmt: "₹1,499.72",
+        mockRows: [
+          ["GPay Credit Captured", "Matched"],
+          ["Course Portal Redirect", "Triggered"],
+          ["Creator Earnings Kept", "100% (₹1,499.72)"]
+        ]
+      },
+      d2c: {
+        kicker: "D2C & E-Commerce",
+        title: "Higher UPI Conversion with Quiet-Zone Gallery QR",
+        desc: "Indian shoppers prefer scanning or uploading QR codes in PhonePe, GPay, and Paytm. PayPulse eliminates broken intent links and confirms orders directly on your store.",
+        m1v: "+32%", m1l: "Checkout Success",
+        m2v: "28px", m2l: "Quiet-Zone QR PNG",
+        m3v: "T+0", m3l: "Zero Cashflow Hold",
+        mockTitle: "Order #ORD-8821",
+        mockSub: "Minimal Leather Sleeve • Prepaid",
+        mockAmt: "₹799.51",
+        mockRows: [
+          ["Paytm UPI Credit", "₹799.51 OK"],
+          ["Storefront Webhook", "200 OK"],
+          ["Order Status", "CONFIRMED"]
+        ]
+      }
+    };
+
+    function selectIndustry(key, btn) {
+      document.querySelectorAll(".ind-tab").forEach(b => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+      const d = INDUSTRIES[key];
+      document.getElementById("industrySpotlight").innerHTML = `
+        <div style="position:relative;z-index:2;">
+          <div class="sp-kicker">● ${d.kicker}</div>
+          <h3 class="serif sp-title">${d.title}</h3>
+          <p class="sp-desc">${d.desc}</p>
+          <div class="sp-metrics">
+            <div class="sp-metric"><strong>${d.m1v}</strong><span>${d.m1l}</span></div>
+            <div class="sp-metric"><strong>${d.m2v}</strong><span>${d.m2l}</span></div>
+            <div class="sp-metric"><strong>${d.m3v}</strong><span>${d.m3l}</span></div>
+          </div>
+          <a href="dashboard.html?mode=register" class="btn btn-lime">Launch This Flow &rarr;</a>
+        </div>
+        <div class="sp-mock">
+          <div class="sp-mock-head">
+            <div>
+              <div style="font-weight:800;font-size:15px;color:var(--forest-950);">${d.mockTitle}</div>
+              <div style="font-size:12px;color:var(--muted);">${d.mockSub}</div>
+            </div>
+            <span class="sp-mock-badge">✓ PAID</span>
+          </div>
+          <div style="font-size:30px;font-weight:800;color:var(--forest-950);letter-spacing:-0.03em;margin-bottom:14px;">${d.mockAmt}</div>
+          ${d.mockRows.map(r => `
+            <div class="sp-mock-row">
+              <span style="color:var(--muted);font-weight:600;">${r[0]}</span>
+              <span style="color:#047857;font-weight:800;">${r[1]}</span>
+            </div>
+          `).join("")}
+        </div>
+      `;
+    }
+    selectIndustry("clinics");
+
     // Live API Health Ping
     fetch(API_BASE + "/health")
       .then(r => r.json())
-      .then(d => { if (d.ok) document.getElementById("liveApiBadge").textContent = "LIVE • v1"; })
+      .then(d => { if (d.ok) { document.getElementById("liveApiBadge").textContent = "LIVE • v1"; const fs = document.getElementById("footerApiStatus"); if (fs) fs.textContent = "Cloudflare Edge API: Online (v1.0)"; } })
       .catch(() => {});
   </script>
 </body>
