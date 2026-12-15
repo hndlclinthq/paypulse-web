@@ -669,8 +669,7 @@
     function stayOnWebDashboard() {
       isAppAuthFlow = false;
       document.getElementById("appHandoffSection").classList.add("hidden");
-      initGoogleSignIn();
-    bootDashboard();
+      bootDashboard();
     }
 
     async function handleAuth(e) {
@@ -704,6 +703,7 @@
       document.getElementById("topbarRight").classList.add("hidden");
       document.getElementById("testModeBanner").classList.add("hidden");
       document.getElementById("authSection").classList.remove("hidden");
+      initGoogleSignIn();
     }
 
     async function bootDashboard() {
@@ -812,8 +812,7 @@
     }
 
     function getCheckoutUrl(orderId) {
-      const base = window.location.origin + window.location.pathname.replace(/dashboard\.html$/, "");
-      return base.replace(/\/$/, "") + "/pay.html?id=" + encodeURIComponent(orderId);
+      return window.location.origin + "/pay.html?id=" + encodeURIComponent(orderId);
     }
 
     async function createOrder(e) {
@@ -894,6 +893,7 @@
       } catch {}
     }
 
+    initGoogleSignIn();
     bootDashboard();
   </script>
 </body>
