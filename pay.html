@@ -42,6 +42,15 @@
       overflow: hidden;
       box-shadow: 0 22px 50px rgba(4,31,24,0.18);
     }
+    .test-ribbon {
+      background: linear-gradient(90deg, #f59e0b, #fbbf24);
+      color: #1f1300;
+      text-align: center;
+      padding: 7px 14px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+    }
     .header {
       background: linear-gradient(135deg, #06281f, #114b38);
       color: #fff;
@@ -75,6 +84,15 @@
       font-size: 12px; font-weight: 700;
       padding: 5px 11px; border-radius: 999px; margin-top: 4px;
     }
+    .test-sim-box {
+      background: #fffbeb;
+      border: 1px dashed #f59e0b;
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 14px;
+      text-align: center;
+    }
+    .test-sim-title { font-size: 12px; font-weight: 800; color: #92400e; margin-bottom: 10px; }
     .qr-wrap {
       display: inline-flex;
       padding: 14px;
@@ -91,7 +109,7 @@
       border-radius: 999px;
       border: none;
       font-family: inherit;
-      font-size: 15px;
+      font-size: 14px;
       font-weight: 800;
       cursor: pointer;
       display: inline-flex;
@@ -103,6 +121,8 @@
     .btn:active { transform: scale(0.99); }
     .btn-primary { background: var(--lime); color: var(--forest-950); margin-bottom: 10px; box-shadow: 0 6px 18px rgba(184,243,106,0.35); }
     .btn-primary:hover { background: #a7eb52; }
+    .btn-success { background: #059669; color: #fff; padding: 10px 12px; font-size: 13px; }
+    .btn-fail { background: #fee2e2; color: #b91c1c; border: 1px solid #fecaca; padding: 10px 12px; font-size: 13px; }
     .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
     .btn-sec { background: #eef4f1; color: var(--text); border: 1px solid var(--border); font-size: 13px; padding: 10px; font-weight: 700; }
     .hint { font-size: 12px; color: var(--muted); line-height: 1.45; }
@@ -122,6 +142,7 @@
 </head>
 <body>
   <div class="checkout-card">
+    <div class="test-ribbon hidden" id="testRibbon">⚡ TEST MODE SANDBOX — NO REAL MONEY MOVES</div>
     <div class="header">
       <div>
         <div class="biz-name" id="bizName">Loading...</div>
@@ -138,7 +159,16 @@
       <div class="amount-box">
         <div class="amount-label">Exact Amount to Pay</div>
         <div class="amount-val" id="exactAmount">₹0.00</div>
-        <div class="exact-warn">Pay exact paisa for instant unlock</div>
+        <div class="exact-warn" id="exactWarn">Pay exact paisa for instant unlock</div>
+      </div>
+
+      <!-- RAZORPAY-STYLE TEST MODE SIMULATOR -->
+      <div class="test-sim-box hidden" id="testSimBox">
+        <div class="test-sim-title">Test Mode Simulator — Trigger Real Webhook &amp; Redirect</div>
+        <div class="btn-row" style="margin-bottom:0;">
+          <button class="btn btn-success" id="btnSimSuccess" onclick="simulateTest('success')">Simulate Success ✓</button>
+          <button class="btn btn-fail" id="btnSimFail" onclick="simulateTest('fail')">Simulate Failure ✕</button>
+        </div>
       </div>
 
       <div class="qr-wrap">
@@ -161,7 +191,7 @@
 
     <div class="body hidden" id="paidView">
       <div class="success-circle">✓</div>
-      <h2 style="font-size:23px;font-weight:800;color:var(--emerald);margin-bottom:6px;">Payment Verified!</h2>
+      <h2 style="font-size:23px;font-weight:800;color:var(--emerald);margin-bottom:6px;" id="paidHeading">Payment Verified!</h2>
       <p style="color:var(--muted);font-size:14px;margin-bottom:14px;">
         Received <b id="paidAmount" style="color:var(--text);"></b> for Order <b id="paidOrderId"></b>.
       </p>
@@ -215,12 +245,25 @@
         if (!res.ok || !data.order) throw new Error(data.error || "Order not found");
         orderData = data.order;
 
+        const isTest = orderData.mode === "TEST";
+        document.getElementById("testRibbon").classList.toggle("hidden", !isTest);
+        document.getElementById("testSimBox").classList.toggle("hidden", !isTest);
         document.getElementById("bizName").textContent = orderData.merchant_name || "Merchant";
         document.getElementById("orderMeta").textContent =
           `Order #${orderData.order_id}` + (orderData.customer_name ? ` • ${orderData.customer_name}` : "");
-        document.getElementById("verifyBadge").textContent = orderData.listener_online ? "● Instant Verify" : "● Direct UPI";
+        document.getElementById("verifyBadge").textContent = isTest ? "● Test Sandbox" : (orderData.listener_online ? "● Instant Verify" : "● Direct UPI");
 
         if (orderData.status === "PAID") { handlePaid(); return; }
+        if (orderData.status === "FAILED") {
+          clearInterval(pollInterval);
+          clearInterval(timerInterval);
+          document.getElementById("errTitle").textContent = "Payment Failed";
+          document.getElementById("errDesc").textContent = isTest
+            ? "Simulated test failure triggered. Your webhook received order.failed."
+            : "This payment did not succeed. Please try again.";
+          showView("errorView");
+          return;
+        }
         if (orderData.status === "EXPIRED") {
           clearInterval(pollInterval);
           clearInterval(timerInterval);
@@ -235,6 +278,26 @@
         document.getElementById("errTitle").textContent = "Order Not Found";
         document.getElementById("errDesc").textContent = err.message;
         showView("errorView");
+      }
+    }
+
+    async function simulateTest(action) {
+      document.getElementById("btnSimSuccess").disabled = true;
+      document.getElementById("btnSimFail").disabled = true;
+      try {
+        const res = await fetch(`${API_BASE}/v1/orders/${encodeURIComponent(orderId)}/simulate`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ action })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || "Simulation failed");
+        toast(action === "success" ? "Test payment succeeded!" : "Test failure simulated!");
+        await fetchOrder();
+      } catch (err) {
+        toast(err.message);
+        document.getElementById("btnSimSuccess").disabled = false;
+        document.getElementById("btnSimFail").disabled = false;
       }
     }
 
@@ -271,6 +334,7 @@
       clearInterval(pollInterval);
       clearInterval(timerInterval);
       showView("paidView");
+      document.getElementById("paidHeading").textContent = orderData.mode === "TEST" ? "Test Payment Verified!" : "Payment Verified!";
       document.getElementById("paidAmount").textContent = "₹" + orderData.final_amount;
       document.getElementById("paidOrderId").textContent = orderData.order_id;
       if (orderData.redirect_url && orderData.redirect_url.startsWith("http")) {
@@ -279,7 +343,7 @@
         const msg = document.getElementById("redirectMsg");
         wrap.classList.remove("hidden");
         const sep = orderData.redirect_url.includes("?") ? "&" : "?";
-        const target = `${orderData.redirect_url}${sep}order_id=${encodeURIComponent(orderData.order_id)}&status=PAID`;
+        const target = `${orderData.redirect_url}${sep}order_id=${encodeURIComponent(orderData.order_id)}&status=PAID&mode=${encodeURIComponent(orderData.mode || "LIVE")}`;
         btn.href = target;
         let s = 3;
         msg.textContent = `Redirecting in ${s}s...`;

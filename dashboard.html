@@ -24,6 +24,7 @@
       --amber: #d97706;
       --amber-bg: #fffbeb;
       --red: #dc2626;
+      --red-bg: #fef2f2;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -38,10 +39,10 @@
     .topbar {
       background: var(--forest-900);
       color: #fff;
-      padding: 14px 18px;
+      padding: 13px 18px;
       position: sticky;
       top: 0;
-      z-index: 20;
+      z-index: 30;
       box-shadow: 0 4px 16px rgba(4,31,24,0.16);
     }
     .topbar-inner {
@@ -59,6 +60,41 @@
       background: var(--lime); color: var(--forest-950);
       display: grid; place-items: center; font-weight: 900; font-size: 15px;
     }
+
+    /* RAZORPAY-STYLE TEST / LIVE MODE SWITCH */
+    .mode-switch {
+      display: inline-flex;
+      background: rgba(255,255,255,0.09);
+      border: 1px solid rgba(255,255,255,0.16);
+      padding: 3px;
+      border-radius: 999px;
+      gap: 3px;
+    }
+    .mode-btn {
+      border: none;
+      background: transparent;
+      color: rgba(255,255,255,0.72);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 5px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all .18s;
+    }
+    .mode-btn.active-live { background: var(--lime); color: var(--forest-950); }
+    .mode-btn.active-test { background: #f59e0b; color: #1f1300; }
+
+    .test-banner {
+      background: linear-gradient(90deg, #fef3c7, #fde68a);
+      color: #78350f;
+      border-bottom: 1px solid #f59e0b;
+      padding: 9px 18px;
+      font-size: 13px;
+      font-weight: 700;
+      text-align: center;
+    }
+
     .status-pill {
       display: inline-flex; align-items: center; gap: 6px;
       padding: 5px 12px; border-radius: 999px; font-size: 12px; font-weight: 600;
@@ -76,7 +112,7 @@
       margin-bottom: 16px;
       box-shadow: 0 2px 8px rgba(7,47,36,0.03);
     }
-    .card-title { font-size: 15px; font-weight: 800; margin-bottom: 14px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .card-title { font-size: 15px; font-weight: 800; margin-bottom: 14px; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
     .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 16px; }
     .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
     @media (max-width: 680px) { .grid-3, .grid-2 { grid-template-columns: 1fr; } }
@@ -85,6 +121,35 @@
     }
     .stat-label { font-size: 11px; color: var(--muted); font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; }
     .stat-value { font-size: 26px; font-weight: 800; margin-top: 4px; letter-spacing: -0.02em; color: var(--forest-950); }
+
+    /* PLAN & QUOTA BAR */
+    .quota-card {
+      background: linear-gradient(135deg, #06281f, #0f4635);
+      color: #fff;
+      border-radius: 18px;
+      padding: 18px 20px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .quota-bar-track {
+      width: 220px;
+      max-width: 100%;
+      height: 8px;
+      background: rgba(255,255,255,0.16);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 6px;
+    }
+    .quota-bar-fill {
+      height: 100%;
+      background: var(--lime);
+      border-radius: 999px;
+      transition: width .3s ease;
+    }
 
     label { display: block; font-size: 12px; font-weight: 700; color: #1e3a30; margin-bottom: 5px; }
     input {
@@ -103,6 +168,7 @@
     .btn-primary:hover { background: var(--forest-800); }
     .btn-lime { background: var(--lime); color: var(--forest-950); }
     .btn-lime:hover { background: var(--lime-hover); }
+    .btn-amber { background: #f59e0b; color: #1f1300; }
     .btn-secondary { background: #eef4f1; color: var(--text); border: 1px solid var(--border); }
     .btn-secondary:hover { background: #e2ece7; }
     .btn-sm { padding: 6px 12px; font-size: 12px; }
@@ -119,7 +185,9 @@
     .badge { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 700; }
     .badge-paid { background: var(--emerald-bg); color: var(--emerald); }
     .badge-pending { background: var(--amber-bg); color: var(--amber); }
+    .badge-failed { background: var(--red-bg); color: var(--red); }
     .badge-expired { background: #f1f5f9; color: #64748b; }
+    .badge-test { background: #fef3c7; color: #92400e; }
 
     .mono-box {
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
@@ -159,6 +227,10 @@
       <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
         <a href="index.html" style="color:rgba(255,255,255,0.78);font-size:13px;font-weight:600;text-decoration:none;">← Home</a>
         <div id="topbarRight" class="hidden" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+          <div class="mode-switch" role="group" aria-label="Environment Mode">
+            <button type="button" class="mode-btn" id="btnModeTest" onclick="setMode('TEST')">Test Mode</button>
+            <button type="button" class="mode-btn active-live" id="btnModeLive" onclick="setMode('LIVE')">Live Mode</button>
+          </div>
           <div class="status-pill" id="listenerPill">
             <span class="dot offline" id="listenerDot"></span>
             <span id="listenerText">Listener Offline</span>
@@ -169,12 +241,16 @@
     </div>
   </header>
 
+  <div id="testModeBanner" class="test-banner hidden">
+    ⚡ TEST MODE ACTIVE — Unlimited free simulated payments &amp; webhooks. No real money moves.
+  </div>
+
   <main class="container">
     <!-- AUTH VIEW -->
     <section id="authSection" class="auth-wrap">
       <div class="card">
         <h2 class="serif" style="font-size:32px;line-height:1.1;margin-bottom:4px;color:var(--forest-950);">Merchant Portal</h2>
-        <p class="muted" style="margin-bottom:18px;">Zero-KYC Direct UPI Verification powered by Cloudflare</p>
+        <p class="muted" style="margin-bottom:18px;">Unlimited Free Test Mode + 10 Free Live UPI Payments/Day</p>
 
         <div class="tabs">
           <button class="tab active" id="tabLogin" onclick="switchAuthTab('login')">Login</button>
@@ -202,9 +278,22 @@
 
     <!-- DASHBOARD VIEW -->
     <section id="dashSection" class="hidden">
+      <!-- PLAN & DAILY QUOTA BAR -->
+      <div class="quota-card">
+        <div>
+          <div style="font-size:11px;font-weight:800;color:var(--lime);letter-spacing:0.06em;text-transform:uppercase;" id="planBadge">STARTER PLAN • FREE</div>
+          <div style="font-size:17px;font-weight:800;margin-top:2px;" id="quotaHeadline">0 / 10 Free Live Payments Used Today</div>
+          <div class="quota-bar-track"><div class="quota-bar-fill" id="quotaFill" style="width:0%;"></div></div>
+        </div>
+        <div style="text-align:right;">
+          <div style="font-size:12px;color:rgba(236,253,245,0.8);font-weight:600;">Test Mode Sandbox: <b style="color:var(--lime);">∞ Unlimited (Free)</b></div>
+          <div style="font-size:11px;color:rgba(236,253,245,0.65);margin-top:2px;">Daily Live counter resets at 12:00 AM IST</div>
+        </div>
+      </div>
+
       <div class="grid-3">
         <div class="stat-card">
-          <div class="stat-label">Verified Volume</div>
+          <div class="stat-label" id="statVolLabel">Verified Volume (LIVE)</div>
           <div class="stat-value" id="statVolume">₹0.00</div>
         </div>
         <div class="stat-card">
@@ -220,7 +309,7 @@
       <!-- CREATE PAYMENT LINK -->
       <div class="card">
         <div class="card-title">
-          <span>Create 1-Click Payment Link</span>
+          <span id="createCardTitle">Create 1-Click Live Payment Link</span>
           <span class="muted" id="merchantUpiBadge"></span>
         </div>
         <form onsubmit="createOrder(event)">
@@ -244,12 +333,12 @@
               <input id="ordRedirect" type="url" placeholder="https://yoursite.com/thank-you" />
             </div>
           </div>
-          <button class="btn btn-lime" type="submit" id="createOrderBtn">Generate UPI Payment Link ⚡</button>
+          <button class="btn btn-lime" type="submit" id="createOrderBtn">Generate Live UPI Link ⚡</button>
         </form>
 
         <div id="createdLinkBox" class="link-box hidden">
           <div style="font-size:13px;font-weight:700;color:#065f46;margin-bottom:6px;">
-            Link Ready — Exact Amount: <span id="createdAmount"></span>
+            Link Ready (<span id="createdModeTag">LIVE</span>) — Exact Amount: <span id="createdAmount"></span>
           </div>
           <div class="mono-box" style="background:#fff;">
             <span id="createdUrl"></span>
@@ -261,10 +350,10 @@
         </div>
       </div>
 
-      <!-- LIVE ORDERS -->
+      <!-- LIVE / TEST ORDERS -->
       <div class="card">
         <div class="card-title">
-          <span>Recent Orders</span>
+          <span id="ordersTitle">Recent Live Orders</span>
           <button class="btn btn-sm btn-secondary" onclick="loadOrders()">Refresh</button>
         </div>
         <div id="ordersList"><p class="muted">Loading orders...</p></div>
@@ -280,11 +369,11 @@
               <input id="setBizName" type="text" required />
             </div>
             <div style="margin-bottom:10px;">
-              <label for="setUpi">Your UPI ID (VPA)</label>
-              <input id="setUpi" type="text" required placeholder="e.g. 9876543210@ybl" />
+              <label for="setUpi">Your UPI ID (VPA — required for Live Mode)</label>
+              <input id="setUpi" type="text" placeholder="e.g. 9876543210@ybl" />
             </div>
             <div style="margin-bottom:14px;">
-              <label for="setWebhook">Webhook URL (optional, receives POST on PAID)</label>
+              <label for="setWebhook">Webhook URL (receives POST on PAID in both Test &amp; Live)</label>
               <input id="setWebhook" type="url" placeholder="https://yourserver.com/paypulse-webhook" />
             </div>
             <button class="btn btn-primary" type="submit">Save Settings</button>
@@ -292,19 +381,22 @@
         </div>
 
         <div class="card">
-          <div class="card-title">API &amp; Listener Keys</div>
+          <div class="card-title">
+            <span>API &amp; Listener Keys</span>
+            <span class="badge badge-test" id="activeKeyModePill">LIVE KEY</span>
+          </div>
+          <div style="margin-bottom:10px;">
+            <label id="activeApiKeyLabel">Live API Key (X-API-Key header)</label>
+            <div class="mono-box">
+              <span id="keyApi">-</span>
+              <button class="btn btn-sm btn-secondary" type="button" onclick="copyText(getActiveApiKey())">Copy</button>
+            </div>
+          </div>
           <div style="margin-bottom:10px;">
             <label>Listener Device Key (paste in Android App)</label>
             <div class="mono-box">
               <span id="keyDevice">-</span>
               <button class="btn btn-sm btn-secondary" type="button" onclick="copyText(merchantData.device_key)">Copy</button>
-            </div>
-          </div>
-          <div style="margin-bottom:10px;">
-            <label>Public API Key (X-API-Key header)</label>
-            <div class="mono-box">
-              <span id="keyApi">-</span>
-              <button class="btn btn-sm btn-secondary" type="button" onclick="copyText(merchantData.api_key)">Copy</button>
             </div>
           </div>
           <div>
@@ -320,10 +412,10 @@
       <!-- API INTEGRATION -->
       <div class="card">
         <div class="card-title">
-          <span>Developer API Quickstart</span>
+          <span id="curlTitle">Developer API Quickstart (LIVE)</span>
           <button class="btn btn-sm btn-secondary" onclick="copyCurl()">Copy cURL</button>
         </div>
-        <p class="muted">Create orders from your backend and redirect users to <code>pay.html?id=ORDER_ID</code>.</p>
+        <p class="muted">Same API URL for both modes — just swap <code>pk_test_...</code> and <code>pk_live_...</code> keys, exactly like Razorpay.</p>
         <pre id="curlBox"></pre>
       </div>
     </section>
@@ -334,6 +426,7 @@
   <script>
     const API_BASE = "https://paypulse-api.hndl-clint-hq.workers.dev";
     let authMode = "login";
+    let activeMode = localStorage.getItem("pp_mode") === "TEST" ? "TEST" : "LIVE";
     let merchantData = null;
     let pollTimer = null;
 
@@ -342,12 +435,42 @@
       el.textContent = msg;
       el.style.display = "block";
       clearTimeout(el._t);
-      el._t = setTimeout(() => el.style.display = "none", 2200);
+      el._t = setTimeout(() => el.style.display = "none", 2600);
     }
 
     function copyText(text) {
       if (!text) return;
       navigator.clipboard.writeText(text).then(() => toast("Copied to clipboard!"));
+    }
+
+    function getActiveApiKey() {
+      if (!merchantData) return "";
+      return activeMode === "TEST" ? (merchantData.test_api_key || "") : (merchantData.api_key || "");
+    }
+
+    function setMode(mode) {
+      activeMode = mode === "TEST" ? "TEST" : "LIVE";
+      localStorage.setItem("pp_mode", activeMode);
+      applyModeUI();
+      if (merchantData) {
+        renderMerchant();
+        loadOrders();
+      }
+    }
+
+    function applyModeUI() {
+      const isTest = activeMode === "TEST";
+      document.getElementById("btnModeTest").className = "mode-btn" + (isTest ? " active-test" : "");
+      document.getElementById("btnModeLive").className = "mode-btn" + (!isTest ? " active-live" : "");
+      document.getElementById("testModeBanner").classList.toggle("hidden", !isTest);
+      document.getElementById("statVolLabel").textContent = isTest ? "Simulated Volume (TEST)" : "Verified Volume (LIVE)";
+      document.getElementById("createCardTitle").textContent = isTest ? "Create Unlimited Test Payment Link" : "Create 1-Click Live Payment Link";
+      document.getElementById("ordersTitle").textContent = isTest ? "Recent Test Orders (Sandbox)" : "Recent Live Orders";
+      document.getElementById("curlTitle").textContent = isTest ? "Developer API Quickstart (TEST MODE)" : "Developer API Quickstart (LIVE MODE)";
+      const createBtn = document.getElementById("createOrderBtn");
+      createBtn.textContent = isTest ? "Generate Test Checkout Link ⚡" : "Generate Live UPI Link ⚡";
+      createBtn.className = "btn " + (isTest ? "btn-amber" : "btn-lime");
+      document.getElementById("createdLinkBox").classList.add("hidden");
     }
 
     function switchAuthTab(mode) {
@@ -398,6 +521,7 @@
       merchantData = null;
       document.getElementById("dashSection").classList.add("hidden");
       document.getElementById("topbarRight").classList.add("hidden");
+      document.getElementById("testModeBanner").classList.add("hidden");
       document.getElementById("authSection").classList.remove("hidden");
     }
 
@@ -410,6 +534,7 @@
         document.getElementById("authSection").classList.add("hidden");
         document.getElementById("dashSection").classList.remove("hidden");
         document.getElementById("topbarRight").classList.remove("hidden");
+        applyModeUI();
         renderMerchant();
         await loadOrders();
         clearInterval(pollTimer);
@@ -427,6 +552,7 @@
         const res = await apiFetch("/v1/merchant/me");
         merchantData = res.merchant;
         updateHeartbeatUI();
+        renderQuota();
       } catch {}
     }
 
@@ -437,23 +563,45 @@
       document.getElementById("listenerText").textContent = online ? "Listener Online" : (last ? "Listener Offline" : "Listener Not Paired");
     }
 
+    function renderQuota() {
+      const plan = merchantData.plan || "STARTER";
+      const used = Number(merchantData.daily_live_used || 0);
+      const limit = Number(merchantData.daily_live_limit ?? 10);
+      document.getElementById("planBadge").textContent = `${plan} PLAN • ${limit < 0 ? "UNLIMITED LIVE" : "FREE TIER"}`;
+      if (limit < 0) {
+        document.getElementById("quotaHeadline").textContent = `${used} Live Payments Today (∞ Unlimited)`;
+        document.getElementById("quotaFill").style.width = "100%";
+      } else {
+        document.getElementById("quotaHeadline").textContent = `${used} / ${limit} Free Live Payments Used Today`;
+        const pct = Math.min(100, Math.round((used / limit) * 100));
+        const fill = document.getElementById("quotaFill");
+        fill.style.width = pct + "%";
+        fill.style.background = used >= limit ? "#ef4444" : "var(--lime)";
+      }
+    }
+
     function renderMerchant() {
       updateHeartbeatUI();
+      renderQuota();
+      const isTest = activeMode === "TEST";
       document.getElementById("setBizName").value = merchantData.merchant_name || merchantData.name || "";
       document.getElementById("setUpi").value = merchantData.upi_id || "";
       document.getElementById("setWebhook").value = merchantData.webhook_url || "";
-      document.getElementById("merchantUpiBadge").textContent = merchantData.upi_id
-        ? "UPI: " + merchantData.upi_id
-        : "Set your UPI ID below first";
+      document.getElementById("merchantUpiBadge").textContent = isTest
+        ? "Sandbox VPA: " + (merchantData.upi_id || "sandbox@paypulse")
+        : (merchantData.upi_id ? "UPI: " + merchantData.upi_id : "Set your UPI ID below for Live Mode");
 
+      const activeKey = getActiveApiKey();
+      document.getElementById("activeKeyModePill").textContent = isTest ? "TEST KEY" : "LIVE KEY";
+      document.getElementById("activeApiKeyLabel").textContent = isTest ? "Test API Key (X-API-Key header)" : "Live API Key (X-API-Key header)";
+      document.getElementById("keyApi").textContent = activeKey || "-";
       document.getElementById("keyDevice").textContent = merchantData.device_key || "-";
-      document.getElementById("keyApi").textContent = merchantData.api_key || "-";
       document.getElementById("keyWebhook").textContent = merchantData.webhook_secret || "-";
 
       document.getElementById("curlBox").textContent =
 `curl -X POST ${API_BASE}/v1/orders \\
   -H "Content-Type: application/json" \\
-  -H "X-API-Key: ${merchantData.api_key}" \\
+  -H "X-API-Key: ${activeKey}" \\
   -d '{"amount": 499, "merchant_order_id": "ORD-101", "customer_name": "Rahul"}'`;
     }
 
@@ -485,8 +633,8 @@
 
     async function createOrder(e) {
       e.preventDefault();
-      if (!merchantData?.upi_id) {
-        toast("Please set your UPI ID in Settings first!");
+      if (activeMode === "LIVE" && !merchantData?.upi_id) {
+        toast("Set your UPI ID in Settings for Live Mode, or switch to Test Mode!");
         return;
       }
       const btn = document.getElementById("createOrderBtn");
@@ -495,6 +643,7 @@
         const res = await apiFetch("/v1/orders", {
           method: "POST",
           body: JSON.stringify({
+            mode: activeMode,
             amount: Number(document.getElementById("ordAmount").value),
             customer_name: document.getElementById("ordCustomer").value.trim(),
             merchant_order_id: document.getElementById("ordRef").value.trim(),
@@ -502,11 +651,13 @@
           })
         });
         const payUrl = getCheckoutUrl(res.order_id);
+        document.getElementById("createdModeTag").textContent = res.mode || activeMode;
         document.getElementById("createdAmount").textContent = "₹" + res.amount;
         document.getElementById("createdUrl").textContent = payUrl;
         document.getElementById("openCreatedUrl").href = payUrl;
         document.getElementById("createdLinkBox").classList.remove("hidden");
-        toast("Payment link created!");
+        toast(activeMode === "TEST" ? "Test link created (unlimited)!" : "Live payment link created!");
+        await refreshHeartbeat();
         await loadOrders();
       } catch (err) {
         toast(err.message);
@@ -517,7 +668,7 @@
 
     async function loadOrders() {
       try {
-        const res = await apiFetch("/v1/merchant/orders");
+        const res = await apiFetch(`/v1/merchant/orders?mode=${activeMode}`);
         const orders = res.orders || [];
         let vol = 0, paidCount = 0, pendCount = 0;
         for (const o of orders) {
@@ -530,18 +681,19 @@
 
         const list = document.getElementById("ordersList");
         if (!orders.length) {
-          list.innerHTML = '<p class="muted">No orders yet. Create your first payment link above!</p>';
+          list.innerHTML = `<p class="muted">No ${activeMode.toLowerCase()} orders yet. Create one above!</p>`;
           return;
         }
         list.innerHTML = orders.map(o => {
-          const badgeClass = o.status === "PAID" ? "badge-paid" : (o.status === "PENDING" ? "badge-pending" : "badge-expired");
+          const badgeClass = o.status === "PAID" ? "badge-paid" : (o.status === "PENDING" ? "badge-pending" : (o.status === "FAILED" ? "badge-failed" : "badge-expired"));
           const dt = new Date(o.paid_at || o.created_at).toLocaleString("en-IN", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" });
           const payUrl = getCheckoutUrl(o.id);
+          const testTag = o.mode === "TEST" ? '<span class="badge badge-test" style="margin-left:5px;">TEST</span>' : '';
           return `
             <div class="order-row">
               <div>
                 <div style="font-weight:800;font-size:15px;">
-                  ₹${o.final_amount} <span class="badge ${badgeClass}" style="margin-left:6px;">${o.status}</span>
+                  ₹${o.final_amount} <span class="badge ${badgeClass}" style="margin-left:6px;">${o.status}</span>${testTag}
                 </div>
                 <div class="muted">
                   ${o.id}${o.merchant_order_id ? " • " + o.merchant_order_id : ""}${o.customer_name ? " • " + o.customer_name : ""} • ${dt}

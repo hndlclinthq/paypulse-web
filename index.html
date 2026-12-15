@@ -1361,11 +1361,11 @@
         <div>
           <div style="font-size:13px;font-weight:700;color:var(--muted);">STARTER</div>
           <div style="font-size:36px;font-weight:800;margin:8px 0;">₹0<span style="font-size:14px;font-weight:600;color:var(--muted);">/mo</span></div>
-          <p style="font-size:13px;color:var(--muted);margin-bottom:18px;">Perfect for testing, freelancers &amp; indie projects.</p>
+          <p style="font-size:13px;color:var(--muted);margin-bottom:18px;">Perfect for testing, freelancers &amp; indie launches.</p>
           <ul class="suite-list">
-            <li><span class="chk">✓</span><span>0% MDR — Direct to your UPI</span></li>
-            <li><span class="chk">✓</span><span>Hosted Checkout + Payment Links</span></li>
-            <li><span class="chk">✓</span><span>Android Listener APK + Webhooks</span></li>
+            <li><span class="chk">✓</span><span><b>Unlimited Free Test Mode</b> (Sandbox + Webhooks)</span></li>
+            <li><span class="chk">✓</span><span><b>10 Free Live UPI Payments / day</b> (0% MDR)</span></li>
+            <li><span class="chk">✓</span><span>Hosted Checkout + Android Listener APK</span></li>
           </ul>
         </div>
         <a href="dashboard.html?mode=register" class="btn btn-outline" style="width:100%;">Get Started Free</a>
@@ -1380,9 +1380,9 @@
           <div style="font-size:36px;font-weight:800;margin:8px 0;">₹499<span style="font-size:14px;font-weight:500;opacity:0.7;">/mo</span></div>
           <p style="font-size:13px;margin-bottom:18px;">For clinics, SaaS apps &amp; growing online stores.</p>
           <ul class="suite-list">
-            <li><span class="chk">✓</span><span>Unlimited UPI Volume at 0% MDR</span></li>
-            <li><span class="chk">✓</span><span>Custom Domain &amp; Branded Checkout</span></li>
-            <li><span class="chk">✓</span><span>Priority Webhook Retries &amp; Logs</span></li>
+            <li><span class="chk">✓</span><span><b>Unlimited Free Test Mode</b> (Sandbox + Webhooks)</span></li>
+            <li><span class="chk">✓</span><span><b>Unlimited Live Payments / day</b> at 0% MDR</span></li>
+            <li><span class="chk">✓</span><span>Custom Domain &amp; Priority Webhook Logs</span></li>
           </ul>
         </div>
         <a href="dashboard.html?mode=register" class="btn btn-lime" style="width:100%;">Start Free Trial</a>
@@ -1394,8 +1394,8 @@
           <div style="font-size:36px;font-weight:800;margin:8px 0;">Custom</div>
           <p style="font-size:13px;color:var(--muted);margin-bottom:18px;">Run PayPulse under your own brand for multiple clients.</p>
           <ul class="suite-list">
-            <li><span class="chk">✓</span><span>Multi-merchant sub-accounts</span></li>
-            <li><span class="chk">✓</span><span>Dedicated Cloudflare Worker + D1</span></li>
+            <li><span class="chk">✓</span><span><b>Unlimited Free Test Mode</b> + Unlimited Live</span></li>
+            <li><span class="chk">✓</span><span>Multi-merchant sub-accounts &amp; D1 isolation</span></li>
             <li><span class="chk">✓</span><span>Custom Android Listener Branding</span></li>
           </ul>
         </div>
@@ -1957,9 +1957,17 @@ export function verifyPayPulseWebhook(rawBody, signature, webhookSecret) {
         }
       };
 
-      card.addEventListener("mousedown", onDown);
-      window.addEventListener("mousemove", onMove);
-      window.addEventListener("mouseup", onUp);
+      const onMouseDown = (e) => {
+        onDown(e);
+        window.addEventListener("mousemove", onMove);
+        window.addEventListener("mouseup", onMouseUp);
+      };
+      const onMouseUp = () => {
+        window.removeEventListener("mousemove", onMove);
+        window.removeEventListener("mouseup", onMouseUp);
+        onUp();
+      };
+      card.addEventListener("mousedown", onMouseDown);
       card.addEventListener("touchstart", onDown, { passive: true });
       card.addEventListener("touchmove", onMove, { passive: true });
       card.addEventListener("touchend", onUp);
