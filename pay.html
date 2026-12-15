@@ -6,90 +6,93 @@
   <title>PayPulse Checkout</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <script src="https://cdn.jsdelivr.net/npm/qrious@4.0.2/dist/qrious.min.js"></script>
   <style>
     :root {
-      --bg: #f1f5f9;
+      --forest-950: #041f18;
+      --forest-900: #072f24;
+      --forest-800: #0e4736;
+      --lime: #b8f36a;
+      --bg: #edf4f0;
       --card: #ffffff;
-      --border: #e2e8f0;
-      --text: #0f172a;
-      --muted: #64748b;
-      --primary: #4f46e5;
+      --border: #dfe8e4;
+      --text: #0a2019;
+      --muted: #52675f;
       --emerald: #059669;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: 'Inter', system-ui, -apple-system, sans-serif;
-      background: var(--bg);
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background: linear-gradient(180deg, #072f24 0%, #15553f 32%, #edf4f0 32%, #edf4f0 100%);
       color: var(--text);
       min-height: 100vh;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 16px;
+      padding: 18px;
     }
     .checkout-card {
       width: 100%;
       max-width: 420px;
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 20px;
+      border-radius: 24px;
       overflow: hidden;
-      box-shadow: 0 12px 32px rgba(15,23,42,0.08);
+      box-shadow: 0 22px 50px rgba(4,31,24,0.18);
     }
     .header {
-      background: linear-gradient(135deg, #0f172a, #1e293b);
+      background: linear-gradient(135deg, #06281f, #114b38);
       color: #fff;
-      padding: 18px 20px;
+      padding: 20px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
     }
-    .biz-name { font-size: 16px; font-weight: 800; letter-spacing: -0.01em; }
-    .order-tag { font-size: 12px; color: #94a3b8; margin-top: 2px; }
+    .biz-name { font-size: 17px; font-weight: 800; letter-spacing: -0.01em; }
+    .order-tag { font-size: 12px; color: rgba(236,253,245,0.72); margin-top: 2px; }
     .verify-pill {
       display: inline-flex; align-items: center; gap: 5px;
-      background: rgba(16,185,129,0.16); color: #6ee7b7;
-      padding: 5px 10px; border-radius: 999px; font-size: 11px; font-weight: 700;
+      background: rgba(184,243,106,0.18); color: var(--lime);
+      padding: 5px 11px; border-radius: 999px; font-size: 11px; font-weight: 700;
       white-space: nowrap;
     }
-    .body { padding: 20px; text-align: center; }
+    .body { padding: 22px; text-align: center; }
     .amount-box {
-      background: #f8fafc;
+      background: #f5f9f7;
       border: 1px solid var(--border);
-      border-radius: 14px;
+      border-radius: 16px;
       padding: 14px;
       margin-bottom: 14px;
     }
-    .amount-label { font-size: 12px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
-    .amount-val { font-size: 34px; font-weight: 800; color: var(--text); letter-spacing: -0.03em; margin: 2px 0; }
+    .amount-label { font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+    .amount-val { font-size: 36px; font-weight: 800; color: var(--forest-950); letter-spacing: -0.03em; margin: 2px 0; }
     .exact-warn {
       display: inline-block;
       background: #fef3c7; color: #92400e;
       font-size: 12px; font-weight: 700;
-      padding: 5px 10px; border-radius: 8px; margin-top: 4px;
+      padding: 5px 11px; border-radius: 999px; margin-top: 4px;
     }
     .qr-wrap {
       display: inline-flex;
       padding: 14px;
       background: #fff;
       border: 1px solid var(--border);
-      border-radius: 16px;
+      border-radius: 18px;
       margin: 10px auto 12px;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+      box-shadow: 0 6px 18px rgba(7,47,36,0.05);
     }
-    .timer { font-size: 13px; font-weight: 700; color: var(--primary); margin-bottom: 14px; }
+    .timer { font-size: 13px; font-weight: 700; color: var(--forest-800); margin-bottom: 14px; }
     .btn {
       width: 100%;
       padding: 13px 16px;
-      border-radius: 12px;
+      border-radius: 999px;
       border: none;
       font-family: inherit;
       font-size: 15px;
-      font-weight: 700;
+      font-weight: 800;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
@@ -98,22 +101,22 @@
       transition: transform .1s, background .15s;
     }
     .btn:active { transform: scale(0.99); }
-    .btn-primary { background: var(--primary); color: #fff; margin-bottom: 10px; }
-    .btn-primary:hover { background: #4338ca; }
+    .btn-primary { background: var(--lime); color: var(--forest-950); margin-bottom: 10px; box-shadow: 0 6px 18px rgba(184,243,106,0.35); }
+    .btn-primary:hover { background: #a7eb52; }
     .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
-    .btn-sec { background: #f1f5f9; color: var(--text); border: 1px solid #cbd5e1; font-size: 13px; padding: 10px; }
+    .btn-sec { background: #eef4f1; color: var(--text); border: 1px solid var(--border); font-size: 13px; padding: 10px; font-weight: 700; }
     .hint { font-size: 12px; color: var(--muted); line-height: 1.45; }
     .success-circle {
-      width: 68px; height: 68px; border-radius: 50%;
+      width: 72px; height: 72px; border-radius: 50%;
       background: #ecfdf5; color: var(--emerald);
-      display: grid; place-items: center; font-size: 34px; margin: 8px auto 14px;
+      display: grid; place-items: center; font-size: 36px; margin: 8px auto 14px;
     }
-    .footer-brand { margin-top: 14px; font-size: 12px; color: var(--muted); font-weight: 600; }
+    .footer-brand { margin-top: 16px; font-size: 12px; color: var(--muted); font-weight: 700; }
     .hidden { display: none !important; }
     .toast {
       position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
-      background: #0f172a; color: #fff; padding: 10px 18px; border-radius: 999px;
-      font-size: 13px; font-weight: 600; z-index: 100; display: none;
+      background: var(--forest-950); color: var(--lime); padding: 10px 18px; border-radius: 999px;
+      font-size: 13px; font-weight: 700; z-index: 100; display: none;
     }
   </style>
 </head>
@@ -128,7 +131,7 @@
     </div>
 
     <div class="body" id="loadingView">
-      <p style="color:var(--muted);padding:30px 0;">Fetching payment details...</p>
+      <p style="color:var(--muted);padding:32px 0;">Fetching payment details...</p>
     </div>
 
     <div class="body hidden" id="pendingView">
@@ -158,12 +161,12 @@
 
     <div class="body hidden" id="paidView">
       <div class="success-circle">✓</div>
-      <h2 style="font-size:22px;font-weight:800;color:var(--emerald);margin-bottom:6px;">Payment Verified!</h2>
+      <h2 style="font-size:23px;font-weight:800;color:var(--emerald);margin-bottom:6px;">Payment Verified!</h2>
       <p style="color:var(--muted);font-size:14px;margin-bottom:14px;">
         Received <b id="paidAmount" style="color:var(--text);"></b> for Order <b id="paidOrderId"></b>.
       </p>
       <div id="redirectWrap" class="hidden">
-        <p style="font-size:13px;color:var(--primary);font-weight:600;margin-bottom:10px;" id="redirectMsg"></p>
+        <p style="font-size:13px;color:var(--forest-800);font-weight:700;margin-bottom:10px;" id="redirectMsg"></p>
         <a id="redirectBtn" class="btn btn-primary" style="text-decoration:none;">Continue to Merchant</a>
       </div>
     </div>
@@ -217,10 +220,7 @@
           `Order #${orderData.order_id}` + (orderData.customer_name ? ` • ${orderData.customer_name}` : "");
         document.getElementById("verifyBadge").textContent = orderData.listener_online ? "● Instant Verify" : "● Direct UPI";
 
-        if (orderData.status === "PAID") {
-          handlePaid();
-          return;
-        }
+        if (orderData.status === "PAID") { handlePaid(); return; }
         if (orderData.status === "EXPIRED") {
           clearInterval(pollInterval);
           clearInterval(timerInterval);
@@ -229,7 +229,6 @@
           showView("errorView");
           return;
         }
-
         renderPending();
       } catch (err) {
         clearInterval(pollInterval);
@@ -286,12 +285,8 @@
         msg.textContent = `Redirecting in ${s}s...`;
         const t = setInterval(() => {
           s--;
-          if (s <= 0) {
-            clearInterval(t);
-            window.location.href = target;
-          } else {
-            msg.textContent = `Redirecting in ${s}s...`;
-          }
+          if (s <= 0) { clearInterval(t); window.location.href = target; }
+          else { msg.textContent = `Redirecting in ${s}s...`; }
         }, 1000);
       }
     }
