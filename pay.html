@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PayPulse Checkout</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/qrious@4.0.2/dist/qrious.min.js"></script>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #64748b;
+      --primary: #4f46e5;
+      --emerald: #059669;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .checkout-card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 12px 32px rgba(15,23,42,0.08);
+    }
+    .header {
+      background: linear-gradient(135deg, #0f172a, #1e293b);
+      color: #fff;
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .biz-name { font-size: 16px; font-weight: 800; letter-spacing: -0.01em; }
+    .order-tag { font-size: 12px; color: #94a3b8; margin-top: 2px; }
+    .verify-pill {
+      display: inline-flex; align-items: center; gap: 5px;
+      background: rgba(16,185,129,0.16); color: #6ee7b7;
+      padding: 5px 10px; border-radius: 999px; font-size: 11px; font-weight: 700;
+      white-space: nowrap;
+    }
+    .body { padding: 20px; text-align: center; }
+    .amount-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+    .amount-label { font-size: 12px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .amount-val { font-size: 34px; font-weight: 800; color: var(--text); letter-spacing: -0.03em; margin: 2px 0; }
+    .exact-warn {
+      display: inline-block;
+      background: #fef3c7; color: #92400e;
+      font-size: 12px; font-weight: 700;
+      padding: 5px 10px; border-radius: 8px; margin-top: 4px;
+    }
+    .qr-wrap {
+      display: inline-flex;
+      padding: 14px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      margin: 10px auto 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+    }
+    .timer { font-size: 13px; font-weight: 700; color: var(--primary); margin-bottom: 14px; }
+    .btn {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 12px;
+      border: none;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform .1s, background .15s;
+    }
+    .btn:active { transform: scale(0.99); }
+    .btn-primary { background: var(--primary); color: #fff; margin-bottom: 10px; }
+    .btn-primary:hover { background: #4338ca; }
+    .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+    .btn-sec { background: #f1f5f9; color: var(--text); border: 1px solid #cbd5e1; font-size: 13px; padding: 10px; }
+    .hint { font-size: 12px; color: var(--muted); line-height: 1.45; }
+    .success-circle {
+      width: 68px; height: 68px; border-radius: 50%;
+      background: #ecfdf5; color: var(--emerald);
+      display: grid; place-items: center; font-size: 34px; margin: 8px auto 14px;
+    }
+    .footer-brand { margin-top: 14px; font-size: 12px; color: var(--muted); font-weight: 600; }
+    .hidden { display: none !important; }
+    .toast {
+      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+      background: #0f172a; color: #fff; padding: 10px 18px; border-radius: 999px;
+      font-size: 13px; font-weight: 600; z-index: 100; display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="checkout-card">
+    <div class="header">
+      <div>
+        <div class="biz-name" id="bizName">Loading...</div>
+        <div class="order-tag" id="orderMeta">Order #...</div>
+      </div>
+      <div class="verify-pill" id="verifyBadge">● Auto-Verify</div>
+    </div>
+
+    <div class="body" id="loadingView">
+      <p style="color:var(--muted);padding:30px 0;">Fetching payment details...</p>
+    </div>
+
+    <div class="body hidden" id="pendingView">
+      <div class="amount-box">
+        <div class="amount-label">Exact Amount to Pay</div>
+        <div class="amount-val" id="exactAmount">₹0.00</div>
+        <div class="exact-warn">Pay exact paisa for instant unlock</div>
+      </div>
+
+      <div class="qr-wrap">
+        <canvas id="qrCanvas" width="210" height="210"></canvas>
+      </div>
+
+      <div class="timer">Expires in <span id="countdown">15:00</span> • Checking status...</div>
+
+      <button class="btn btn-primary" onclick="downloadQr()">Download QR Code</button>
+
+      <div class="btn-row">
+        <button class="btn btn-sec" onclick="copyUpi()">Copy UPI ID</button>
+        <button class="btn btn-sec" onclick="copyAmount()">Copy Amount</button>
+      </div>
+
+      <p class="hint">
+        Scan QR using <b>PhonePe, GPay, Paytm, or BHIM</b> (or upload saved QR from Gallery). Verification completes automatically in seconds.
+      </p>
+    </div>
+
+    <div class="body hidden" id="paidView">
+      <div class="success-circle">✓</div>
+      <h2 style="font-size:22px;font-weight:800;color:var(--emerald);margin-bottom:6px;">Payment Verified!</h2>
+      <p style="color:var(--muted);font-size:14px;margin-bottom:14px;">
+        Received <b id="paidAmount" style="color:var(--text);"></b> for Order <b id="paidOrderId"></b>.
+      </p>
+      <div id="redirectWrap" class="hidden">
+        <p style="font-size:13px;color:var(--primary);font-weight:600;margin-bottom:10px;" id="redirectMsg"></p>
+        <a id="redirectBtn" class="btn btn-primary" style="text-decoration:none;">Continue to Merchant</a>
+      </div>
+    </div>
+
+    <div class="body hidden" id="errorView">
+      <h2 style="font-size:20px;font-weight:800;color:#dc2626;margin-bottom:8px;" id="errTitle">Order Unavailable</h2>
+      <p style="color:var(--muted);font-size:14px;" id="errDesc">This payment link is invalid or has expired.</p>
+    </div>
+  </div>
+
+  <div class="footer-brand">Secured by PayPulse Direct UPI</div>
+  <div class="toast" id="toast">Copied!</div>
+
+  <script>
+    const API_BASE = "https://paypulse-api.hndl-clint-hq.workers.dev";
+    const params = new URLSearchParams(window.location.search);
+    const orderId = (params.get("id") || "").trim();
+    let orderData = null;
+    let pollInterval = null;
+    let timerInterval = null;
+
+    function toast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.style.display = "block";
+      clearTimeout(el._t);
+      el._t = setTimeout(() => el.style.display = "none", 2200);
+    }
+
+    function showView(id) {
+      ["loadingView", "pendingView", "paidView", "errorView"].forEach(v => {
+        document.getElementById(v).classList.toggle("hidden", v !== id);
+      });
+    }
+
+    async function fetchOrder() {
+      if (!orderId) {
+        document.getElementById("errTitle").textContent = "Missing Order ID";
+        document.getElementById("errDesc").textContent = "No payment order ID was provided in the link.";
+        showView("errorView");
+        return;
+      }
+      try {
+        const res = await fetch(`${API_BASE}/v1/orders/${encodeURIComponent(orderId)}`);
+        const data = await res.json();
+        if (!res.ok || !data.order) throw new Error(data.error || "Order not found");
+        orderData = data.order;
+
+        document.getElementById("bizName").textContent = orderData.merchant_name || "Merchant";
+        document.getElementById("orderMeta").textContent =
+          `Order #${orderData.order_id}` + (orderData.customer_name ? ` • ${orderData.customer_name}` : "");
+        document.getElementById("verifyBadge").textContent = orderData.listener_online ? "● Instant Verify" : "● Direct UPI";
+
+        if (orderData.status === "PAID") {
+          handlePaid();
+          return;
+        }
+        if (orderData.status === "EXPIRED") {
+          clearInterval(pollInterval);
+          clearInterval(timerInterval);
+          document.getElementById("errTitle").textContent = "Payment Link Expired";
+          document.getElementById("errDesc").textContent = "This 15-minute payment window has ended. Please request a fresh link.";
+          showView("errorView");
+          return;
+        }
+
+        renderPending();
+      } catch (err) {
+        clearInterval(pollInterval);
+        document.getElementById("errTitle").textContent = "Order Not Found";
+        document.getElementById("errDesc").textContent = err.message;
+        showView("errorView");
+      }
+    }
+
+    let qrRenderedFor = "";
+    function renderPending() {
+      showView("pendingView");
+      document.getElementById("exactAmount").textContent = "₹" + orderData.final_amount;
+      if (qrRenderedFor !== orderData.upi_uri) {
+        qrRenderedFor = orderData.upi_uri;
+        new QRious({
+          element: document.getElementById("qrCanvas"),
+          value: orderData.upi_uri,
+          size: 210,
+          level: "M"
+        });
+      }
+      if (!timerInterval) {
+        updateCountdown();
+        timerInterval = setInterval(updateCountdown, 1000);
+      }
+    }
+
+    function updateCountdown() {
+      if (!orderData) return;
+      const leftMs = Math.max(0, orderData.expires_at - Date.now());
+      const totalSec = Math.floor(leftMs / 1000);
+      const mins = String(Math.floor(totalSec / 60)).padStart(2, "0");
+      const secs = String(totalSec % 60).padStart(2, "0");
+      document.getElementById("countdown").textContent = `${mins}:${secs}`;
+      if (leftMs <= 0) fetchOrder();
+    }
+
+    function handlePaid() {
+      clearInterval(pollInterval);
+      clearInterval(timerInterval);
+      showView("paidView");
+      document.getElementById("paidAmount").textContent = "₹" + orderData.final_amount;
+      document.getElementById("paidOrderId").textContent = orderData.order_id;
+      if (orderData.redirect_url && orderData.redirect_url.startsWith("http")) {
+        const wrap = document.getElementById("redirectWrap");
+        const btn = document.getElementById("redirectBtn");
+        const msg = document.getElementById("redirectMsg");
+        wrap.classList.remove("hidden");
+        const sep = orderData.redirect_url.includes("?") ? "&" : "?";
+        const target = `${orderData.redirect_url}${sep}order_id=${encodeURIComponent(orderData.order_id)}&status=PAID`;
+        btn.href = target;
+        let s = 3;
+        msg.textContent = `Redirecting in ${s}s...`;
+        const t = setInterval(() => {
+          s--;
+          if (s <= 0) {
+            clearInterval(t);
+            window.location.href = target;
+          } else {
+            msg.textContent = `Redirecting in ${s}s...`;
+          }
+        }, 1000);
+      }
+    }
+
+    function downloadQr() {
+      const src = document.getElementById("qrCanvas");
+      const pad = 28;
+      const out = document.createElement("canvas");
+      out.width = src.width + pad * 2;
+      out.height = src.height + pad * 2;
+      const ctx = out.getContext("2d");
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, out.width, out.height);
+      ctx.drawImage(src, pad, pad);
+      const a = document.createElement("a");
+      a.download = `PayPulse_${orderData.order_id}.png`;
+      a.href = out.toDataURL("image/png");
+      a.click();
+      toast("QR Code saved!");
+    }
+
+    function copyUpi() {
+      if (!orderData?.upi_id) return;
+      navigator.clipboard.writeText(orderData.upi_id).then(() => toast("UPI ID copied!"));
+    }
+
+    function copyAmount() {
+      if (!orderData?.final_amount) return;
+      navigator.clipboard.writeText(orderData.final_amount).then(() => toast("Exact amount copied!"));
+    }
+
+    fetchOrder();
+    pollInterval = setInterval(fetchOrder, 3000);
+  </script>
+</body>
+</html>
