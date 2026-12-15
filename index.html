@@ -667,67 +667,196 @@
       font-weight: 800;
     }
 
-    .ind-grid {
+    /* 3D STACKED SWIPEABLE FLASHCARD DECK */
+    .deck-section-wrap {
+      margin-top: 34px;
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: 32px;
+      align-items: center;
     }
-    @media (max-width: 860px) { .ind-grid { grid-template-columns: 1fr; } }
-    .bento-card {
-      background: #ffffff;
+    @media (max-width: 860px) {
+      .deck-section-wrap { grid-template-columns: 1fr; gap: 22px; }
+    }
+    .deck-intro h3 {
+      font-size: clamp(28px, 4vw, 40px);
+      line-height: 1.06;
+      color: var(--forest-950);
+      margin-bottom: 10px;
+    }
+    .deck-intro p {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 18px;
+    }
+    .deck-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .deck-nav-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
       border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 24px;
+      background: #fff;
+      color: var(--forest-950);
+      font-size: 18px;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: all .18s ease;
+      box-shadow: 0 4px 12px rgba(7,47,36,0.06);
+    }
+    .deck-nav-btn:hover {
+      background: var(--forest-900);
+      color: var(--lime);
+      border-color: var(--forest-900);
+      transform: translateY(-1px);
+    }
+    .deck-counter {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--forest-900);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 999px;
+    }
+    .deck-dots {
+      display: flex;
+      gap: 6px;
+      margin-top: 16px;
+    }
+    .deck-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: #cbd5e1;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      transition: width .25s ease, background .25s ease;
+    }
+    .deck-dot.active {
+      width: 26px;
+      background: var(--forest-900);
+    }
+
+    .deck-stage {
+      position: relative;
+      height: 318px;
+      width: 100%;
+      max-width: 460px;
+      margin: 0 auto;
+      perspective: 1200px;
+      touch-action: pan-y;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .flash-card {
+      position: absolute;
+      inset: 0;
+      border-radius: 26px;
+      padding: 26px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      position: relative;
-      transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+      cursor: grab;
+      will-change: transform, opacity;
+      transition: transform .42s cubic-bezier(0.22, 1, 0.36, 1), opacity .35s ease, box-shadow .35s ease;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      box-shadow: 0 18px 42px rgba(6, 40, 31, 0.11);
     }
-    .bento-card:hover {
-      transform: translateY(-4px);
-      border-color: #86efac;
-      box-shadow: 0 18px 38px rgba(7, 47, 36, 0.08);
+    .flash-card:active { cursor: grabbing; }
+    .flash-card.dragging { transition: none !important; }
+
+    .flash-card.theme-dark {
+      background: linear-gradient(145deg, #06281f 0%, #0f4635 100%);
+      border-color: rgba(184, 243, 106, 0.24);
+      color: #ffffff;
     }
-    .bento-top {
+    .flash-card.theme-dark h4 { color: #ffffff; }
+    .flash-card.theme-dark p { color: rgba(236, 253, 245, 0.78); }
+    .flash-card.theme-dark .fc-tag {
+      background: rgba(184, 243, 106, 0.16);
+      color: var(--lime);
+      border-color: rgba(184, 243, 106, 0.32);
+    }
+    .flash-card.theme-dark .fc-icon {
+      background: var(--lime);
+      color: var(--forest-950);
+    }
+    .flash-card.theme-dark .fc-foot {
+      border-top-color: rgba(255, 255, 255, 0.14);
+      color: var(--lime);
+    }
+
+    .flash-card.theme-mint {
+      background: linear-gradient(145deg, #f0fdf4 0%, #ecfccb 100%);
+      border-color: #bbf7d0;
+    }
+
+    .fc-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 16px;
+      gap: 10px;
     }
-    .bento-icon {
-      width: 44px;
-      height: 44px;
-      border-radius: 13px;
+    .fc-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
       background: linear-gradient(135deg, #072f24, #14533c);
       color: var(--lime);
       display: grid;
       place-items: center;
-      box-shadow: 0 6px 16px rgba(7, 47, 36, 0.16);
+      box-shadow: 0 6px 16px rgba(7, 47, 36, 0.18);
     }
-    .bento-tag {
+    .fc-tag {
       font-size: 10px;
       font-weight: 800;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
-      padding: 4px 9px;
+      padding: 5px 11px;
       border-radius: 999px;
       background: #f0fdf4;
       color: #166534;
       border: 1px solid #dcfce7;
     }
-    .bento-card h4 { font-size: 17px; font-weight: 800; margin-bottom: 7px; color: var(--forest-950); }
-    .bento-card p { font-size: 14px; color: var(--muted); line-height: 1.55; }
-    .bento-foot {
-      margin-top: 16px;
-      padding-top: 12px;
+    .flash-card h4 {
+      font-size: 23px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin: 14px 0 8px;
+      color: var(--forest-950);
+    }
+    .flash-card p {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+    .fc-foot {
+      padding-top: 14px;
       border-top: 1px dashed var(--border);
       display: flex;
       justify-content: space-between;
       align-items: center;
       font-size: 12px;
-      font-weight: 700;
+      font-weight: 800;
       color: var(--forest-800);
+    }
+    .swipe-hint {
+      text-align: center;
+      margin-top: 22px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      letter-spacing: 0.02em;
     }
 
     /* DEVELOPER SECTION (Razorpay Dark Code Block) */
@@ -1154,90 +1283,23 @@
     <!-- Dynamic 2-Column Spotlight Card -->
     <div class="spotlight-card" id="industrySpotlight"></div>
 
-    <!-- High-Craft 6-Card SVG Bento Grid -->
-    <div class="ind-grid">
-      <div class="bento-card">
-        <div>
-          <div class="bento-top">
-            <div class="bento-icon">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
-            </div>
-            <span class="bento-tag">NO-CODE</span>
-          </div>
-          <h4>1-Click Payment Links</h4>
-          <p>Generate tracked UPI links right from your dashboard and share over WhatsApp, SMS, or Instagram DM without writing a single line of code.</p>
+    <!-- 3D Swipeable Stacked Flashcard Deck -->
+    <div class="deck-section-wrap">
+      <div class="deck-intro">
+        <span class="eyebrow" style="margin-bottom:10px;">Interactive Deck</span>
+        <h3 class="serif">Swipe Through Every Core Superpower</h3>
+        <p>Drag left or right on the top card — or use the arrows below — to flip through how PayPulse replaces clunky payment gateways.</p>
+        <div class="deck-controls">
+          <button class="deck-nav-btn" aria-label="Previous Card" onclick="stepDeck(-1)">&larr;</button>
+          <button class="deck-nav-btn" aria-label="Next Card" onclick="stepDeck(1)">&rarr;</button>
+          <span class="deck-counter" id="deckCounter">01 / 06</span>
         </div>
-        <div class="bento-foot"><span>Ready in 10 seconds</span><span>&rarr;</span></div>
+        <div class="deck-dots" id="deckDots"></div>
       </div>
 
-      <div class="bento-card">
-        <div>
-          <div class="bento-top">
-            <div class="bento-icon">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3z"/><path d="M20 14v7h-6"/></svg>
-            </div>
-            <span class="bento-tag">GALLERY SAFE</span>
-          </div>
-          <h4>Dynamic Quiet-Zone QR</h4>
-          <p>Every order renders a crisp UPI QR with a 28px white quiet zone so PhonePe, GPay, and Paytm scan cleanly from both camera and phone gallery.</p>
-        </div>
-        <div class="bento-foot"><span>Zero %40 VPA bugs</span><span>&rarr;</span></div>
-      </div>
-
-      <div class="bento-card">
-        <div>
-          <div class="bento-top">
-            <div class="bento-icon">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
-            </div>
-            <span class="bento-tag">ANDROID APK</span>
-          </div>
-          <h4>4-Layer Listener Companion</h4>
-          <p>Reads PhonePe, GPay, Paytm, BHIM, and Bank SMS credits in English &amp; Hindi while filtering out debits, OTPs, and spam alerts automatically.</p>
-        </div>
-        <div class="bento-foot"><span>Live heartbeat sync</span><span>&rarr;</span></div>
-      </div>
-
-      <div class="bento-card">
-        <div>
-          <div class="bento-top">
-            <div class="bento-icon">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
-            </div>
-            <span class="bento-tag">HMAC-SHA256</span>
-          </div>
-          <h4>Cryptographic Webhooks</h4>
-          <p>Trigger instant course unlocks, Telegram invites, or license keys the millisecond an order is verified with signed edge callbacks.</p>
-        </div>
-        <div class="bento-foot"><span>&lt;40ms Cloudflare Edge</span><span>&rarr;</span></div>
-      </div>
-
-      <div class="bento-card">
-        <div>
-          <div class="bento-top">
-            <div class="bento-icon">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-            </div>
-            <span class="bento-tag">T+0 BANK</span>
-          </div>
-          <h4>Instant Direct Settlement</h4>
-          <p>PayPulse never touches, pools, or holds your revenue. Every rupee lands directly in your own bank account the moment your buyer pays.</p>
-        </div>
-        <div class="bento-foot"><span>0% MDR forever</span><span>&rarr;</span></div>
-      </div>
-
-      <div class="bento-card">
-        <div>
-          <div class="bento-top">
-            <div class="bento-icon">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
-            </div>
-            <span class="bento-tag">COLLISION-SAFE</span>
-          </div>
-          <h4>Micro-Paisa Lock Engine</h4>
-          <p>Automatically assigns unique 01–99 paisa suffixes per active order so up to 99 concurrent customers paying the same price never collide.</p>
-        </div>
-        <div class="bento-foot"><span>15-min auto-expiry</span><span>&rarr;</span></div>
+      <div>
+        <div class="deck-stage" id="deckStage"></div>
+        <div class="swipe-hint">&larr; Swipe or drag card &rarr;</div>
       </div>
     </div>
   </section>
@@ -1752,6 +1814,175 @@ export function verifyPayPulseWebhook(rawBody, signature, webhookSecret) {
       `;
     }
     selectIndustry("clinics");
+
+    // 3D Stacked Swipeable Flashcard Deck
+    const DECK_CARDS = [
+      {
+        tag: "NO-CODE",
+        theme: "theme-dark",
+        title: "1-Click Payment Links",
+        desc: "Generate tracked UPI links right from your dashboard and share over WhatsApp, SMS, or Instagram DM without writing a single line of code.",
+        stat: "Ready in 10 seconds",
+        num: "01",
+        svg: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>'
+      },
+      {
+        tag: "GALLERY SAFE",
+        theme: "",
+        title: "Dynamic Quiet-Zone QR",
+        desc: "Every order renders a crisp UPI QR with a 28px white quiet zone so PhonePe, GPay, and Paytm scan cleanly from both camera and phone gallery.",
+        stat: "Zero %40 VPA bugs",
+        num: "02",
+        svg: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3z"/><path d="M20 14v7h-6"/></svg>'
+      },
+      {
+        tag: "ANDROID APK",
+        theme: "theme-mint",
+        title: "4-Layer Listener Companion",
+        desc: "Reads PhonePe, GPay, Paytm, BHIM, and Bank SMS credits in English & Hindi while filtering out debits, OTPs, and spam alerts automatically.",
+        stat: "Live heartbeat sync",
+        num: "03",
+        svg: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>'
+      },
+      {
+        tag: "HMAC-SHA256",
+        theme: "theme-dark",
+        title: "Cryptographic Webhooks",
+        desc: "Trigger instant course unlocks, Telegram invites, or license keys the millisecond an order is verified with signed edge callbacks.",
+        stat: "<40ms Cloudflare Edge",
+        num: "04",
+        svg: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>'
+      },
+      {
+        tag: "T+0 BANK",
+        theme: "",
+        title: "Instant Direct Settlement",
+        desc: "PayPulse never touches, pools, or holds your revenue. Every rupee lands directly in your own bank account the moment your buyer pays.",
+        stat: "0% MDR forever",
+        num: "05",
+        svg: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>'
+      },
+      {
+        tag: "COLLISION-SAFE",
+        theme: "theme-mint",
+        title: "Micro-Paisa Lock Engine",
+        desc: "Automatically assigns unique 01–99 paisa suffixes per active order so up to 99 concurrent customers paying the same price never collide.",
+        stat: "15-min auto-expiry",
+        num: "06",
+        svg: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>'
+      }
+    ];
+
+    let deckIdx = 0;
+    const deckStage = document.getElementById("deckStage");
+    const deckDots = document.getElementById("deckDots");
+    const deckCounter = document.getElementById("deckCounter");
+
+    function renderDeck() {
+      deckCounter.textContent = `${String(deckIdx + 1).padStart(2, "0")} / ${String(DECK_CARDS.length).padStart(2, "0")}`;
+      deckDots.innerHTML = DECK_CARDS.map((_, i) =>
+        `<button class="deck-dot ${i === deckIdx ? "active" : ""}" aria-label="Card ${i + 1}" onclick="jumpDeck(${i})"></button>`
+      ).join("");
+
+      deckStage.innerHTML = "";
+      const visibleCount = 4;
+      for (let offset = visibleCount - 1; offset >= 0; offset--) {
+        const realIdx = (deckIdx + offset) % DECK_CARDS.length;
+        const c = DECK_CARDS[realIdx];
+        const card = document.createElement("div");
+        card.className = `flash-card ${c.theme}`;
+        const scale = 1 - offset * 0.055;
+        const ty = offset * 15;
+        const rot = offset === 0 ? 0 : (offset % 2 === 1 ? 1.8 : -1.8);
+        const opacity = offset === 3 ? 0 : 1 - offset * 0.12;
+        card.style.transform = `translateY(${ty}px) scale(${scale}) rotate(${rot}deg)`;
+        card.style.opacity = opacity;
+        card.style.zIndex = 20 - offset;
+        card.style.pointerEvents = offset === 0 ? "auto" : "none";
+
+        card.innerHTML = `
+          <div>
+            <div class="fc-top">
+              <div class="fc-icon">${c.svg}</div>
+              <span class="fc-tag">${c.tag}</span>
+            </div>
+            <h4>${c.title}</h4>
+            <p>${c.desc}</p>
+          </div>
+          <div class="fc-foot">
+            <span>${c.stat}</span>
+            <span class="mono">${c.num} / 06</span>
+          </div>
+        `;
+
+        if (offset === 0) attachDragHandlers(card);
+        deckStage.appendChild(card);
+      }
+    }
+
+    function attachDragHandlers(card) {
+      let startX = 0, currentX = 0, dragging = false;
+
+      const onDown = (e) => {
+        dragging = true;
+        startX = e.type.includes("touch") ? e.touches[0].clientX : e.clientX;
+        currentX = 0;
+        card.classList.add("dragging");
+      };
+
+      const onMove = (e) => {
+        if (!dragging) return;
+        const x = e.type.includes("touch") ? e.touches[0].clientX : e.clientX;
+        currentX = x - startX;
+        const rot = currentX * 0.06;
+        card.style.transform = `translateX(${currentX}px) rotate(${rot}deg)`;
+        card.style.opacity = String(Math.max(0.45, 1 - Math.abs(currentX) / 380));
+      };
+
+      const onUp = () => {
+        if (!dragging) return;
+        dragging = false;
+        card.classList.remove("dragging");
+        if (Math.abs(currentX) > 72) {
+          const dir = currentX > 0 ? 1 : -1;
+          card.style.transform = `translateX(${dir * 440}px) rotate(${dir * 20}deg)`;
+          card.style.opacity = "0";
+          setTimeout(() => {
+            deckIdx = (deckIdx + (dir < 0 ? 1 : DECK_CARDS.length - 1)) % DECK_CARDS.length;
+            renderDeck();
+          }, 220);
+        } else {
+          card.style.transform = "translateY(0px) scale(1) rotate(0deg)";
+          card.style.opacity = "1";
+        }
+      };
+
+      card.addEventListener("mousedown", onDown);
+      window.addEventListener("mousemove", onMove);
+      window.addEventListener("mouseup", onUp);
+      card.addEventListener("touchstart", onDown, { passive: true });
+      card.addEventListener("touchmove", onMove, { passive: true });
+      card.addEventListener("touchend", onUp);
+    }
+
+    function stepDeck(delta) {
+      const topCard = deckStage.lastElementChild;
+      if (topCard) {
+        const dir = delta > 0 ? -1 : 1;
+        topCard.style.transform = `translateX(${dir * 380}px) rotate(${dir * 16}deg)`;
+        topCard.style.opacity = "0";
+      }
+      setTimeout(() => {
+        deckIdx = (deckIdx + delta + DECK_CARDS.length) % DECK_CARDS.length;
+        renderDeck();
+      }, 200);
+    }
+
+    function jumpDeck(i) {
+      deckIdx = i;
+      renderDeck();
+    }
+    renderDeck();
 
     // Live API Health Ping
     fetch(API_BASE + "/health")
