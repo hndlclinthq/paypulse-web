@@ -215,7 +215,62 @@
       background: var(--forest-950); color: #d1fae5; padding: 14px; border-radius: 12px;
       font-family: 'JetBrains Mono', monospace; font-size: 12px; overflow-x: auto; margin-top: 8px;
     }
+
+    .app-auth-banner {
+      background: linear-gradient(135deg, #072f24, #0e4736);
+      color: #fff;
+      border-radius: 14px;
+      padding: 13px 15px;
+      margin-bottom: 16px;
+      font-size: 13px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border: 1px solid rgba(184,243,106,0.35);
+    }
+    .google-wrap {
+      margin-bottom: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn-google-fallback {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 11px 16px;
+      border-radius: 999px;
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      color: #1f2937;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background .15s, border-color .15s;
+    }
+    .btn-google-fallback:hover { background: #f8fafc; border-color: #94a3b8; }
+    .auth-divider {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 14px 0;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .auth-divider::before, .auth-divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
   </style>
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
 </head>
 <body>
   <header class="topbar">
@@ -246,11 +301,40 @@
   </div>
 
   <main class="container">
+    <!-- APP HANDOFF VIEW (Web -> Android App Auto-Login) -->
+    <section id="appHandoffSection" class="auth-wrap hidden">
+      <div class="card" style="text-align:center;padding:28px 22px;">
+        <div style="width:54px;height:54px;border-radius:16px;background:var(--forest-900);color:var(--lime);display:grid;place-items:center;margin:0 auto 14px;font-size:24px;font-weight:900;">✓</div>
+        <h2 class="serif" style="font-size:32px;line-height:1.1;color:var(--forest-950);margin-bottom:6px;">Returning to PayPulse App</h2>
+        <p class="muted" id="handoffSub" style="margin-bottom:18px;">Signed in securely. Redirecting back to your Android app...</p>
+        <a id="openAppDeepLink" href="#" class="btn btn-lime" style="width:100%;margin-bottom:10px;">Open PayPulse App &amp; Auto-Login →</a>
+        <button type="button" class="btn btn-secondary" style="width:100%;" onclick="stayOnWebDashboard()">Stay on Web Dashboard</button>
+      </div>
+    </section>
+
     <!-- AUTH VIEW -->
     <section id="authSection" class="auth-wrap">
       <div class="card">
+        <div id="appAuthBanner" class="app-auth-banner hidden">
+          <span style="font-size:20px;">📱</span>
+          <div>
+            <div style="color:var(--lime);font-size:11px;font-weight:800;letter-spacing:0.05em;text-transform:uppercase;">PayPulse Android App</div>
+            <div>Sign in below — you'll be redirected back to the app automatically.</div>
+          </div>
+        </div>
+
         <h2 class="serif" style="font-size:32px;line-height:1.1;margin-bottom:4px;color:var(--forest-950);">Merchant Portal</h2>
-        <p class="muted" style="margin-bottom:18px;">Unlimited Free Test Mode + 10 Free Live UPI Payments/Day</p>
+        <p class="muted" style="margin-bottom:16px;">Unlimited Free Test Mode + 10 Free Live UPI Payments/Day</p>
+
+        <div class="google-wrap">
+          <div id="googleBtnContainer" style="width:100%;display:flex;justify-content:center;"></div>
+          <button type="button" id="googleFallbackBtn" class="btn-google-fallback hidden" onclick="toast('Add GOOGLE_CLIENT_ID secret in paypulse-api GitHub Secrets to enable Google Sign-In')">
+            <svg width="18" height="18" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+            <span>Continue with Google</span>
+          </button>
+        </div>
+
+        <div class="auth-divider">or continue with email</div>
 
         <div class="tabs">
           <button class="tab active" id="tabLogin" onclick="switchAuthTab('login')">Login</button>
@@ -425,10 +509,17 @@
 
   <script>
     const API_BASE = "https://paypulse-api.hndl-clint-hq.workers.dev";
+    const urlParams = new URLSearchParams(window.location.search);
+    let isAppAuthFlow = urlParams.get("app_auth") === "1";
+    const appAuthState = urlParams.get("state") || "";
     let authMode = "login";
     let activeMode = localStorage.getItem("pp_mode") === "TEST" ? "TEST" : "LIVE";
     let merchantData = null;
     let pollTimer = null;
+
+    if (isAppAuthFlow) {
+      document.getElementById("appAuthBanner").classList.remove("hidden");
+    }
 
     function toast(msg) {
       const el = document.getElementById("toast");
@@ -497,6 +588,91 @@
       return data;
     }
 
+    async function handleGoogleCredential(response) {
+      const errEl = document.getElementById("authErr");
+      errEl.textContent = "";
+      try {
+        const res = await apiFetch("/v1/auth/google", {
+          method: "POST",
+          body: JSON.stringify({ credential: response.credential })
+        });
+        localStorage.setItem("pp_token", res.token);
+        merchantData = res.merchant;
+        toast(res.is_new ? "Account created with Google!" : "Signed in with Google!");
+        if (isAppAuthFlow) {
+          await completeAppHandoff();
+        } else {
+          await bootDashboard();
+        }
+      } catch (err) {
+        errEl.textContent = err.message || "Google sign-in failed";
+      }
+    }
+
+    async function initGoogleSignIn() {
+      try {
+        const cfg = await fetch(API_BASE + "/v1/auth/config").then(r => r.json());
+        if (!cfg.google_enabled || !cfg.google_client_id) {
+          document.getElementById("googleFallbackBtn").classList.remove("hidden");
+          return;
+        }
+        let tries = 0;
+        const mount = () => {
+          if (window.google && window.google.accounts && window.google.accounts.id) {
+            window.google.accounts.id.initialize({
+              client_id: cfg.google_client_id,
+              callback: handleGoogleCredential
+            });
+            const container = document.getElementById("googleBtnContainer");
+            container.innerHTML = "";
+            window.google.accounts.id.renderButton(container, {
+              theme: "outline",
+              size: "large",
+              shape: "pill",
+              width: Math.min(360, container.offsetWidth || 340),
+              text: "continue_with"
+            });
+          } else if (tries < 25) {
+            tries++;
+            setTimeout(mount, 200);
+          } else {
+            document.getElementById("googleFallbackBtn").classList.remove("hidden");
+          }
+        };
+        mount();
+      } catch {
+        document.getElementById("googleFallbackBtn").classList.remove("hidden");
+      }
+    }
+
+    async function completeAppHandoff() {
+      try {
+        const res = await apiFetch("/v1/auth/app-code", {
+          method: "POST",
+          body: JSON.stringify({ state: appAuthState })
+        });
+        document.getElementById("authSection").classList.add("hidden");
+        document.getElementById("dashSection").classList.add("hidden");
+        document.getElementById("appHandoffSection").classList.remove("hidden");
+        const name = merchantData?.merchant_name || merchantData?.name || "Merchant";
+        document.getElementById("handoffSub").textContent = `Signed in as ${name}. Opening PayPulse Android App automatically...`;
+        const link = document.getElementById("openAppDeepLink");
+        link.href = res.redirect_uri;
+        setTimeout(() => { window.location.href = res.redirect_uri; }, 350);
+      } catch (err) {
+        toast(err.message || "Could not connect to app");
+        isAppAuthFlow = false;
+        await bootDashboard();
+      }
+    }
+
+    function stayOnWebDashboard() {
+      isAppAuthFlow = false;
+      document.getElementById("appHandoffSection").classList.add("hidden");
+      initGoogleSignIn();
+    bootDashboard();
+    }
+
     async function handleAuth(e) {
       e.preventDefault();
       const errEl = document.getElementById("authErr");
@@ -509,7 +685,12 @@
         const body = authMode === "login" ? { email, password } : { name, email, password };
         const res = await apiFetch(endpoint, { method: "POST", body: JSON.stringify(body) });
         localStorage.setItem("pp_token", res.token);
-        await bootDashboard();
+        merchantData = res.merchant;
+        if (isAppAuthFlow) {
+          await completeAppHandoff();
+        } else {
+          await bootDashboard();
+        }
       } catch (err) {
         errEl.textContent = err.message;
       }
@@ -531,6 +712,10 @@
       try {
         const res = await apiFetch("/v1/merchant/me");
         merchantData = res.merchant;
+        if (isAppAuthFlow) {
+          await completeAppHandoff();
+          return;
+        }
         document.getElementById("authSection").classList.add("hidden");
         document.getElementById("dashSection").classList.remove("hidden");
         document.getElementById("topbarRight").classList.remove("hidden");
