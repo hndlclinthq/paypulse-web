@@ -121,6 +121,8 @@
     .btn:active { transform: scale(0.99); }
     .btn-primary { background: var(--lime); color: var(--forest-950); margin-bottom: 10px; box-shadow: 0 6px 18px rgba(184,243,106,0.35); }
     .btn-primary:hover { background: #a7eb52; }
+    .btn-chat { background: #f3f0ff; color: #5b21b6; border: 1px solid #ddd6fe; margin-bottom: 10px; font-size: 13px; padding: 10px 14px; }
+    .btn-chat:hover { background: #ede9fe; }
     .btn-success { background: #059669; color: #fff; padding: 10px 12px; font-size: 13px; }
     .btn-fail { background: #fee2e2; color: #b91c1c; border: 1px solid #fecaca; padding: 10px 12px; font-size: 13px; }
     .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
@@ -142,13 +144,13 @@
 </head>
 <body>
   <div class="checkout-card">
-    <div class="test-ribbon hidden" id="testRibbon">⚡ TEST MODE SANDBOX — NO REAL MONEY MOVES</div>
+    <div class="test-ribbon hidden" id="testRibbon">TEST MODE SANDBOX — NO REAL MONEY MOVES</div>
     <div class="header">
       <div>
         <div class="biz-name" id="bizName">Loading...</div>
         <div class="order-tag" id="orderMeta">Order #...</div>
       </div>
-      <div class="verify-pill" id="verifyBadge">● Auto-Verify</div>
+      <div class="verify-pill" id="verifyBadge">Auto-Verify</div>
     </div>
 
     <div class="body" id="loadingView">
@@ -158,16 +160,15 @@
     <div class="body hidden" id="pendingView">
       <div class="amount-box">
         <div class="amount-label">Exact Amount to Pay</div>
-        <div class="amount-val" id="exactAmount">₹0.00</div>
+        <div class="amount-val" id="exactAmount">Rs 0.00</div>
         <div class="exact-warn" id="exactWarn">Pay exact paisa for instant unlock</div>
       </div>
 
-      <!-- RAZORPAY-STYLE TEST MODE SIMULATOR -->
       <div class="test-sim-box hidden" id="testSimBox">
         <div class="test-sim-title">Test Mode Simulator — Trigger Real Webhook &amp; Redirect</div>
         <div class="btn-row" style="margin-bottom:0;">
-          <button class="btn btn-success" id="btnSimSuccess" onclick="simulateTest('success')">Simulate Success ✓</button>
-          <button class="btn btn-fail" id="btnSimFail" onclick="simulateTest('fail')">Simulate Failure ✕</button>
+          <button class="btn btn-success" id="btnSimSuccess" onclick="simulateTest('success')">Simulate Success</button>
+          <button class="btn btn-fail" id="btnSimFail" onclick="simulateTest('fail')">Simulate Failure</button>
         </div>
       </div>
 
@@ -178,6 +179,7 @@
       <div class="timer">Expires in <span id="countdown">15:00</span> • Checking status...</div>
 
       <button class="btn btn-primary" onclick="downloadQr()">Download QR Code</button>
+      <button class="btn btn-chat" onclick="shareAmountToChat()">Share Amount to PhonePe Chat (Beta)</button>
 
       <div class="btn-row">
         <button class="btn btn-sec" onclick="copyUpi()">Copy UPI ID</button>
@@ -190,7 +192,7 @@
     </div>
 
     <div class="body hidden" id="paidView">
-      <div class="success-circle">✓</div>
+      <div class="success-circle">&#10003;</div>
       <h2 style="font-size:23px;font-weight:800;color:var(--emerald);margin-bottom:6px;" id="paidHeading">Payment Verified!</h2>
       <p style="color:var(--muted);font-size:14px;margin-bottom:14px;">
         Received <b id="paidAmount" style="color:var(--text);"></b> for Order <b id="paidOrderId"></b>.
@@ -223,7 +225,7 @@
       el.textContent = msg;
       el.style.display = "block";
       clearTimeout(el._t);
-      el._t = setTimeout(() => el.style.display = "none", 2200);
+      el._t = setTimeout(() => el.style.display = "none", 2600);
     }
 
     function showView(id) {
@@ -251,7 +253,7 @@
         document.getElementById("bizName").textContent = orderData.merchant_name || "Merchant";
         document.getElementById("orderMeta").textContent =
           `Order #${orderData.order_id}` + (orderData.customer_name ? ` • ${orderData.customer_name}` : "");
-        document.getElementById("verifyBadge").textContent = isTest ? "● Test Sandbox" : (orderData.listener_online ? "● Instant Verify" : "● Direct UPI");
+        document.getElementById("verifyBadge").textContent = isTest ? "Test Sandbox" : (orderData.listener_online ? "Instant Verify" : "Direct UPI");
 
         if (orderData.status === "PAID") { handlePaid(); return; }
         if (orderData.status === "FAILED") {
@@ -304,7 +306,7 @@
     let qrRenderedFor = "";
     function renderPending() {
       showView("pendingView");
-      document.getElementById("exactAmount").textContent = "₹" + orderData.final_amount;
+      document.getElementById("exactAmount").textContent = "\u20B9" + orderData.final_amount;
       if (qrRenderedFor !== orderData.upi_uri) {
         qrRenderedFor = orderData.upi_uri;
         new QRious({
@@ -335,7 +337,7 @@
       clearInterval(timerInterval);
       showView("paidView");
       document.getElementById("paidHeading").textContent = orderData.mode === "TEST" ? "Test Payment Verified!" : "Payment Verified!";
-      document.getElementById("paidAmount").textContent = "₹" + orderData.final_amount;
+      document.getElementById("paidAmount").textContent = "\u20B9" + orderData.final_amount;
       document.getElementById("paidOrderId").textContent = orderData.order_id;
       if (orderData.redirect_url && orderData.redirect_url.startsWith("http")) {
         const wrap = document.getElementById("redirectWrap");
@@ -370,6 +372,23 @@
       a.href = out.toDataURL("image/png");
       a.click();
       toast("QR Code saved!");
+    }
+
+    async function shareAmountToChat() {
+      if (!orderData?.final_amount) return;
+      const amountText = String(orderData.final_amount);
+      try {
+        await navigator.clipboard.writeText(amountText);
+      } catch {}
+      if (navigator.share) {
+        try {
+          await navigator.share({ text: amountText });
+          return;
+        } catch (err) {
+          if (err && err.name === "AbortError") return;
+        }
+      }
+      toast(`Amount ${amountText} copied — paste in PhonePe chat to test.`);
     }
 
     function copyUpi() {

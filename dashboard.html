@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PayPulse — Merchant Dashboard</title>
+  <title>PayPulse — Developer Console</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -35,7 +35,7 @@
       -webkit-font-smoothing: antialiased;
     }
     .serif { font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; }
-    .container { max-width: 1020px; margin: 0 auto; padding: 18px; }
+    .container { max-width: 1040px; margin: 0 auto; padding: 18px; }
     .topbar {
       background: rgba(7, 47, 36, 0.72);
       backdrop-filter: blur(20px) saturate(180%);
@@ -49,7 +49,7 @@
       box-shadow: 0 8px 24px rgba(4, 31, 24, 0.14);
     }
     .topbar-inner {
-      max-width: 1020px;
+      max-width: 1040px;
       margin: 0 auto;
       display: flex;
       align-items: center;
@@ -63,8 +63,6 @@
       background: var(--lime); color: var(--forest-950);
       display: grid; place-items: center; font-weight: 900; font-size: 15px;
     }
-
-    /* RAZORPAY-STYLE TEST / LIVE MODE SWITCH */
     .mode-switch {
       display: inline-flex;
       background: rgba(255,255,255,0.09);
@@ -74,30 +72,17 @@
       gap: 3px;
     }
     .mode-btn {
-      border: none;
-      background: transparent;
-      color: rgba(255,255,255,0.72);
-      font-family: inherit;
-      font-size: 12px;
-      font-weight: 800;
-      padding: 5px 12px;
-      border-radius: 999px;
-      cursor: pointer;
-      transition: all .18s;
+      border: none; background: transparent; color: rgba(255,255,255,0.72);
+      font-family: inherit; font-size: 12px; font-weight: 800;
+      padding: 5px 12px; border-radius: 999px; cursor: pointer; transition: all .18s;
     }
     .mode-btn.active-live { background: var(--lime); color: var(--forest-950); }
     .mode-btn.active-test { background: #f59e0b; color: #1f1300; }
-
     .test-banner {
       background: linear-gradient(90deg, #fef3c7, #fde68a);
-      color: #78350f;
-      border-bottom: 1px solid #f59e0b;
-      padding: 9px 18px;
-      font-size: 13px;
-      font-weight: 700;
-      text-align: center;
+      color: #78350f; border-bottom: 1px solid #f59e0b;
+      padding: 9px 18px; font-size: 13px; font-weight: 700; text-align: center;
     }
-
     .status-pill {
       display: inline-flex; align-items: center; gap: 6px;
       padding: 5px 12px; border-radius: 999px; font-size: 12px; font-weight: 600;
@@ -108,65 +93,80 @@
     .dot.offline { background: #f59e0b; }
 
     .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 20px;
-      margin-bottom: 16px;
-      box-shadow: 0 2px 8px rgba(7,47,36,0.03);
+      background: var(--card); border: 1px solid var(--border); border-radius: 18px;
+      padding: 20px; margin-bottom: 16px; box-shadow: 0 2px 8px rgba(7,47,36,0.03);
     }
     .card-title { font-size: 15px; font-weight: 800; margin-bottom: 14px; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
     .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 16px; }
     .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
-    @media (max-width: 680px) { .grid-3, .grid-2 { grid-template-columns: 1fr; } }
-    .stat-card {
-      background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 16px 18px;
-    }
+    @media (max-width: 720px) { .grid-3, .grid-2 { grid-template-columns: 1fr; } }
+    .stat-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 16px 18px; }
     .stat-label { font-size: 11px; color: var(--muted); font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; }
     .stat-value { font-size: 26px; font-weight: 800; margin-top: 4px; letter-spacing: -0.02em; color: var(--forest-950); }
 
-    /* PLAN & QUOTA BAR */
+    .project-bar {
+      background: #fff; border: 1px solid var(--border); border-radius: 16px;
+      padding: 12px 16px; margin-bottom: 16px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    }
+    .project-select-wrap { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    select {
+      padding: 9px 12px; border: 1px solid #cbd5e1; border-radius: 10px;
+      font-family: inherit; font-size: 13px; font-weight: 700; color: var(--text);
+      background: #f8faf9; outline: none;
+    }
+    select:focus { border-color: var(--forest-800); }
+
     .quota-card {
-      background: linear-gradient(135deg, #06281f, #0f4635);
-      color: #fff;
-      border-radius: 18px;
-      padding: 18px 20px;
+      background: linear-gradient(135deg, #06281f, #0f4635); color: #fff;
+      border-radius: 18px; padding: 18px 20px; margin-bottom: 16px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    }
+    .quota-bar-track {
+      width: 220px; max-width: 100%; height: 8px;
+      background: rgba(255,255,255,0.16); border-radius: 999px; overflow: hidden; margin-top: 6px;
+    }
+    .quota-bar-fill { height: 100%; background: var(--lime); border-radius: 999px; transition: width .3s ease; }
+    .fee-strip {
+      width: 100%;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255,255,255,0.16);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .lock-banner {
+      background: #fef2f2;
+      color: #991b1b;
+      border: 1px solid #fca5a5;
+      border-radius: 14px;
+      padding: 12px 16px;
       margin-bottom: 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 12px;
       flex-wrap: wrap;
-    }
-    .quota-bar-track {
-      width: 220px;
-      max-width: 100%;
-      height: 8px;
-      background: rgba(255,255,255,0.16);
-      border-radius: 999px;
-      overflow: hidden;
-      margin-top: 6px;
-    }
-    .quota-bar-fill {
-      height: 100%;
-      background: var(--lime);
-      border-radius: 999px;
-      transition: width .3s ease;
+      font-size: 13px;
+      font-weight: 700;
     }
 
     label { display: block; font-size: 12px; font-weight: 700; color: #1e3a30; margin-bottom: 5px; }
-    input {
-      width: 100%; padding: 11px 13px; border: 1px solid #cbd5e1; border-radius: 11px;
-      font-size: 14px; font-family: inherit; outline: none; transition: border-color .15s;
-      background: #fff;
+    input[type="text"], input[type="email"], input[type="password"], input[type="url"], input[type="number"], textarea {
+      width: 100%; padding: 10px 13px; border: 1px solid #cbd5e1; border-radius: 11px;
+      font-size: 14px; font-family: inherit; outline: none; transition: border-color .15s; background: #fff;
     }
-    input:focus { border-color: var(--forest-800); box-shadow: 0 0 0 3px rgba(14,71,54,0.12); }
+    input:focus, textarea:focus { border-color: var(--forest-800); box-shadow: 0 0 0 3px rgba(14,71,54,0.12); }
 
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 6px;
       padding: 10px 18px; border-radius: 999px; border: none; font-family: inherit;
       font-size: 14px; font-weight: 700; cursor: pointer; transition: all .15s; text-decoration: none;
     }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
     .btn-primary { background: var(--forest-900); color: #fff; }
     .btn-primary:hover { background: var(--forest-800); }
     .btn-lime { background: var(--lime); color: var(--forest-950); }
@@ -176,6 +176,8 @@
     .btn-secondary:hover { background: #e2ece7; }
     .btn-sm { padding: 6px 12px; font-size: 12px; }
     .btn-danger { background: rgba(239,68,68,0.16); color: #fecaca; border: 1px solid rgba(239,68,68,0.32); }
+    .btn-danger-light { background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; }
+    .btn-danger-light:hover { background: #fee2e2; }
 
     .tabs { display: flex; gap: 6px; background: #eef4f1; padding: 4px; border-radius: 999px; margin-bottom: 18px; }
     .tab {
@@ -191,26 +193,25 @@
     .badge-failed { background: var(--red-bg); color: var(--red); }
     .badge-expired { background: #f1f5f9; color: #64748b; }
     .badge-test { background: #fef3c7; color: #92400e; }
+    .badge-live { background: #dcfce7; color: #166534; }
+    .badge-scope { background: #f1f5f9; color: #334155; font-family: 'JetBrains Mono', monospace; font-size: 10px; padding: 2px 7px; border-radius: 6px; }
 
     .mono-box {
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
       background: #f5f9f7; border: 1px solid var(--border); border-radius: 11px;
-      padding: 8px 11px; font-family: 'JetBrains Mono', monospace; font-size: 12px;
-      word-break: break-all;
+      padding: 8px 11px; font-family: 'JetBrains Mono', monospace; font-size: 12px; word-break: break-all;
     }
-    .order-row {
+    .order-row, .key-row {
       display: flex; align-items: center; justify-content: space-between; gap: 12px;
-      padding: 12px 0; border-bottom: 1px solid #eef4f1; flex-wrap: wrap;
+      padding: 13px 0; border-bottom: 1px solid #eef4f1; flex-wrap: wrap;
     }
-    .order-row:last-child { border-bottom: none; }
-    .link-box {
-      margin-top: 14px; padding: 14px; border-radius: 14px;
-      background: #f0fdf4; border: 1px solid #bbf7d0;
-    }
+    .order-row:last-child, .key-row:last-child { border-bottom: none; }
+    .key-row.revoked { opacity: 0.52; }
+    .link-box { margin-top: 14px; padding: 14px; border-radius: 14px; background: #f0fdf4; border: 1px solid #bbf7d0; }
     .toast {
       position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
       background: var(--forest-950); color: var(--lime); padding: 10px 18px; border-radius: 999px;
-      font-size: 13px; font-weight: 700; z-index: 100; display: none;
+      font-size: 13px; font-weight: 700; z-index: 200; display: none;
     }
     .hidden { display: none !important; }
     .muted { color: var(--muted); font-size: 12px; }
@@ -219,59 +220,57 @@
       font-family: 'JetBrains Mono', monospace; font-size: 12px; overflow-x: auto; margin-top: 8px;
     }
 
+    /* MODALS (Cloudflare / Firebase style) */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(4, 31, 24, 0.58);
+      backdrop-filter: blur(4px); z-index: 120;
+      display: flex; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal {
+      width: 100%; max-width: 520px; max-height: 92vh; overflow-y: auto;
+      background: #fff; border-radius: 22px; padding: 24px;
+      box-shadow: 0 24px 60px rgba(4, 31, 24, 0.28);
+      border: 1px solid var(--border);
+    }
+    .modal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+    .modal-title { font-size: 18px; font-weight: 800; color: var(--forest-950); }
+    .close-btn {
+      width: 32px; height: 32px; border-radius: 999px; border: 1px solid var(--border);
+      background: #f5f9f7; color: var(--text); font-weight: 800; cursor: pointer;
+    }
+    .scope-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 6px; }
+    @media (max-width: 520px) { .scope-grid { grid-template-columns: 1fr; } }
+    .scope-opt {
+      display: flex; align-items: flex-start; gap: 8px;
+      border: 1px solid var(--border); border-radius: 12px; padding: 10px 11px;
+      cursor: pointer; background: #fbfdfc; transition: border-color .15s, background .15s;
+    }
+    .scope-opt:hover { border-color: var(--forest-800); background: #f2f8f5; }
+    .scope-opt input { margin-top: 3px; width: auto; }
+    .scope-opt strong { display: block; font-size: 12px; font-family: 'JetBrains Mono', monospace; color: var(--forest-950); }
+    .scope-opt span { display: block; font-size: 11px; color: var(--muted); }
+    .warn-box {
+      background: #fffbeb; border: 1px solid #f59e0b; border-radius: 14px;
+      padding: 12px 14px; margin-bottom: 14px; font-size: 12px; color: #78350f; font-weight: 600;
+    }
+    .secret-box {
+      background: #041f18; color: #b8f36a; border-radius: 14px;
+      padding: 14px; font-family: 'JetBrains Mono', monospace; font-size: 12px;
+      word-break: break-all; margin-bottom: 12px; border: 1px solid #0e4736;
+    }
     .app-auth-banner {
-      background: linear-gradient(135deg, #072f24, #0e4736);
-      color: #fff;
-      border-radius: 14px;
-      padding: 13px 15px;
-      margin-bottom: 16px;
-      font-size: 13px;
-      font-weight: 600;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      border: 1px solid rgba(184,243,106,0.35);
+      background: linear-gradient(135deg, #072f24, #0e4736); color: #fff;
+      border-radius: 14px; padding: 13px 15px; margin-bottom: 16px;
+      font-size: 13px; font-weight: 600; border: 1px solid rgba(184,243,106,0.35);
     }
-    .google-wrap {
-      margin-bottom: 14px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 8px;
-    }
+    .google-wrap { margin-bottom: 14px; display: flex; flex-direction: column; align-items: center; gap: 8px; }
     .btn-google-fallback {
-      width: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      padding: 11px 16px;
-      border-radius: 999px;
-      border: 1px solid #cbd5e1;
-      background: #fff;
-      color: #1f2937;
-      font-family: inherit;
-      font-size: 14px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: background .15s, border-color .15s;
+      width: 100%; display: flex; align-items: center; justify-content: center; gap: 10px;
+      padding: 11px 16px; border-radius: 999px; border: 1px solid #cbd5e1;
+      background: #fff; color: #1f2937; font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer;
     }
-    .btn-google-fallback:hover { background: #f8fafc; border-color: #94a3b8; }
-    .auth-divider {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin: 14px 0;
-      color: var(--muted);
-      font-size: 12px;
-      font-weight: 600;
-    }
-    .auth-divider::before, .auth-divider::after {
-      content: "";
-      flex: 1;
-      height: 1px;
-      background: var(--border);
-    }
+    .auth-divider { display: flex; align-items: center; gap: 10px; margin: 14px 0; color: var(--muted); font-size: 12px; font-weight: 600; }
+    .auth-divider::before, .auth-divider::after { content: ""; flex: 1; height: 1px; background: var(--border); }
   </style>
   <script src="https://accounts.google.com/gsi/client" async defer></script>
 </head>
@@ -283,7 +282,7 @@
         <span>PayPulse</span>
       </a>
       <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
-        <a href="index.html" style="color:rgba(255,255,255,0.78);font-size:13px;font-weight:600;text-decoration:none;">← Home</a>
+        <a href="index.html" style="color:rgba(255,255,255,0.78);font-size:13px;font-weight:600;text-decoration:none;">Home</a>
         <div id="topbarRight" class="hidden" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
           <div class="mode-switch" role="group" aria-label="Environment Mode">
             <button type="button" class="mode-btn" id="btnModeTest" onclick="setMode('TEST')">Test Mode</button>
@@ -300,17 +299,17 @@
   </header>
 
   <div id="testModeBanner" class="test-banner hidden">
-    ⚡ TEST MODE ACTIVE — Unlimited free simulated payments &amp; webhooks. No real money moves.
+    TEST MODE ACTIVE — Unlimited free simulated payments &amp; webhooks. No real money moves.
   </div>
 
   <main class="container">
-    <!-- APP HANDOFF VIEW (Web -> Android App Auto-Login) -->
+    <!-- APP HANDOFF VIEW -->
     <section id="appHandoffSection" class="auth-wrap hidden">
       <div class="card" style="text-align:center;padding:28px 22px;">
-        <div style="width:54px;height:54px;border-radius:16px;background:var(--forest-900);color:var(--lime);display:grid;place-items:center;margin:0 auto 14px;font-size:24px;font-weight:900;">✓</div>
+        <div style="width:54px;height:54px;border-radius:16px;background:var(--forest-900);color:var(--lime);display:grid;place-items:center;margin:0 auto 14px;font-size:24px;font-weight:900;">&#10003;</div>
         <h2 class="serif" style="font-size:32px;line-height:1.1;color:var(--forest-950);margin-bottom:6px;">Returning to PayPulse App</h2>
         <p class="muted" id="handoffSub" style="margin-bottom:18px;">Signed in securely. Redirecting back to your Android app...</p>
-        <a id="openAppDeepLink" href="#" class="btn btn-lime" style="width:100%;margin-bottom:10px;">Open PayPulse App &amp; Auto-Login →</a>
+        <a id="openAppDeepLink" href="#" class="btn btn-lime" style="width:100%;margin-bottom:10px;">Open PayPulse App &amp; Auto-Login</a>
         <button type="button" class="btn btn-secondary" style="width:100%;" onclick="stayOnWebDashboard()">Stay on Web Dashboard</button>
       </div>
     </section>
@@ -319,15 +318,12 @@
     <section id="authSection" class="auth-wrap">
       <div class="card">
         <div id="appAuthBanner" class="app-auth-banner hidden">
-          <span style="font-size:20px;">📱</span>
-          <div>
-            <div style="color:var(--lime);font-size:11px;font-weight:800;letter-spacing:0.05em;text-transform:uppercase;">PayPulse Android App</div>
-            <div>Sign in below — you'll be redirected back to the app automatically.</div>
-          </div>
+          <div style="color:var(--lime);font-size:11px;font-weight:800;letter-spacing:0.05em;text-transform:uppercase;">PayPulse Android App</div>
+          <div>Sign in below to return to the app automatically.</div>
         </div>
 
-        <h2 class="serif" style="font-size:32px;line-height:1.1;margin-bottom:4px;color:var(--forest-950);">Merchant Portal</h2>
-        <p class="muted" style="margin-bottom:16px;">Unlimited Free Test Mode + 10 Free Live UPI Payments/Day</p>
+        <h2 class="serif" style="font-size:32px;line-height:1.1;margin-bottom:4px;color:var(--forest-950);">Developer Console</h2>
+        <p class="muted" style="margin-bottom:16px;">Projects, Scoped API Keys, Unlimited Test Mode &amp; 10 Free Live Payments/Day</p>
 
         <div class="google-wrap">
           <div id="googleBtnContainer" style="width:100%;display:flex;justify-content:center;"></div>
@@ -346,8 +342,8 @@
 
         <form id="authForm" onsubmit="handleAuth(event)">
           <div id="nameGroup" class="hidden" style="margin-bottom:12px;">
-            <label for="authName">Business / Merchant Name</label>
-            <input id="authName" type="text" placeholder="e.g. Apex Digital" />
+            <label for="authName">Developer / Business Name</label>
+            <input id="authName" type="text" placeholder="e.g. Apex Labs" />
           </div>
           <div style="margin-bottom:12px;">
             <label for="authEmail">Email Address</label>
@@ -355,9 +351,9 @@
           </div>
           <div style="margin-bottom:16px;">
             <label for="authPass">Password (min 6 chars)</label>
-            <input id="authPass" type="password" required minlength="6" placeholder="••••••••" />
+            <input id="authPass" type="password" required minlength="6" placeholder="Min 6 characters" />
           </div>
-          <button class="btn btn-lime" style="width:100%;" type="submit" id="authBtn">Login to Dashboard</button>
+          <button class="btn btn-lime" style="width:100%;" type="submit" id="authBtn">Login to Console</button>
         </form>
         <p id="authErr" style="color:var(--red);font-size:13px;margin-top:10px;font-weight:600;"></p>
       </div>
@@ -365,32 +361,70 @@
 
     <!-- DASHBOARD VIEW -->
     <section id="dashSection" class="hidden">
-      <!-- PLAN & DAILY QUOTA BAR -->
+      <!-- PROJECT SWITCHER BAR -->
+      <div class="project-bar">
+        <div class="project-select-wrap">
+          <span class="muted" style="font-weight:800;text-transform:uppercase;letter-spacing:0.05em;">Project</span>
+          <select id="projectSelect" onchange="onSelectProject(this.value)"></select>
+          <span class="badge badge-scope" id="selectedProjectIdBadge">All</span>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-sm btn-secondary" onclick="openNewProjectModal()">+ New Project</button>
+          <button type="button" class="btn btn-sm btn-lime" onclick="openCreateKeyModal()">+ Create API Key</button>
+        </div>
+      </div>
+
+      <!-- OVERDUE LOCK BANNER -->
+      <div id="overdueLockBanner" class="lock-banner hidden">
+        <span id="overdueLockText">Account Paused: Settle overdue platform fees from previous day(s) to resume LIVE QR generation.</span>
+        <button type="button" class="btn btn-sm btn-danger-light" onclick="openSettleFeesModal()">Settle Now</button>
+      </div>
+
+      <!-- PLAN, QUOTA & PENDING FEES CARD -->
       <div class="quota-card">
         <div>
           <div style="font-size:11px;font-weight:800;color:var(--lime);letter-spacing:0.06em;text-transform:uppercase;" id="planBadge">STARTER PLAN • FREE</div>
-          <div style="font-size:17px;font-weight:800;margin-top:2px;" id="quotaHeadline">0 / 10 Free Live Payments Used Today</div>
+          <div style="font-size:17px;font-weight:800;margin-top:2px;" id="quotaHeadline">0 / 10 Free Paid Live Payments Today</div>
           <div class="quota-bar-track"><div class="quota-bar-fill" id="quotaFill" style="width:0%;"></div></div>
         </div>
         <div style="text-align:right;">
-          <div style="font-size:12px;color:rgba(236,253,245,0.8);font-weight:600;">Test Mode Sandbox: <b style="color:var(--lime);">∞ Unlimited (Free)</b></div>
-          <div style="font-size:11px;color:rgba(236,253,245,0.65);margin-top:2px;">Daily Live counter resets at 12:00 AM IST</div>
+          <div style="font-size:12px;color:rgba(236,253,245,0.85);font-weight:600;">After 10/day: &gt;Rs 100 = 2% | &gt;Rs 1,000 = 1% | &gt;Rs 10,000 = 0.5%</div>
+          <div style="font-size:11px;color:rgba(236,253,245,0.65);margin-top:2px;">Test Mode Unlimited • Resets 12:00 AM IST</div>
+        </div>
+        <div class="fee-strip" id="feeStrip">
+          <div>
+            <div style="font-size:11px;font-weight:800;color:rgba(236,253,245,0.72);text-transform:uppercase;letter-spacing:0.05em;">Pending Platform Fees</div>
+            <div style="font-size:16px;font-weight:800;color:#fff;margin-top:2px;" id="feeSummaryText">Rs 0.00 due (Today: Rs 0.00 | Overdue: Rs 0.00)</div>
+          </div>
+          <button type="button" class="btn btn-sm btn-lime hidden" id="btnOpenSettle" onclick="openSettleFeesModal()">Settle Fees</button>
         </div>
       </div>
 
       <div class="grid-3">
         <div class="stat-card">
           <div class="stat-label" id="statVolLabel">Verified Volume (LIVE)</div>
-          <div class="stat-value" id="statVolume">₹0.00</div>
+          <div class="stat-value" id="statVolume">Rs 0.00</div>
         </div>
         <div class="stat-card">
           <div class="stat-label">Paid Orders</div>
           <div class="stat-value" id="statPaid" style="color:var(--emerald);">0</div>
         </div>
         <div class="stat-card">
-          <div class="stat-label">Pending Orders</div>
-          <div class="stat-value" id="statPending" style="color:var(--amber);">0</div>
+          <div class="stat-label">Active API Keys</div>
+          <div class="stat-value" id="statKeys" style="color:var(--forest-900);">0</div>
         </div>
+      </div>
+
+      <!-- DEVELOPER API KEYS (Cloudflare / Firebase style) -->
+      <div class="card">
+        <div class="card-title">
+          <span>Scoped API Keys (One-Time Secret)</span>
+          <button type="button" class="btn btn-sm btn-primary" onclick="openCreateKeyModal()">Create New API Key</button>
+        </div>
+        <p class="muted" style="margin-bottom:12px;">
+          Create dedicated keys per app or website with custom scopes and expiry. Raw secrets are hashed with SHA-256 and shown only once at creation.
+        </p>
+        <div id="apiKeysList"><p class="muted">Loading API keys...</p></div>
       </div>
 
       <!-- CREATE PAYMENT LINK -->
@@ -402,7 +436,7 @@
         <form onsubmit="createOrder(event)">
           <div class="grid-2" style="margin-bottom:12px;">
             <div>
-              <label for="ordAmount">Amount in ₹ (whole rupees, 1–100000)</label>
+              <label for="ordAmount">Amount in INR (whole rupees, 1-100000)</label>
               <input id="ordAmount" type="number" min="1" max="100000" step="1" required placeholder="e.g. 499" />
             </div>
             <div>
@@ -420,7 +454,7 @@
               <input id="ordRedirect" type="url" placeholder="https://yoursite.com/thank-you" />
             </div>
           </div>
-          <button class="btn btn-lime" type="submit" id="createOrderBtn">Generate Live UPI Link ⚡</button>
+          <button class="btn btn-lime" type="submit" id="createOrderBtn">Generate Live UPI Link</button>
         </form>
 
         <div id="createdLinkBox" class="link-box hidden">
@@ -437,7 +471,7 @@
         </div>
       </div>
 
-      <!-- LIVE / TEST ORDERS -->
+      <!-- ORDERS -->
       <div class="card">
         <div class="card-title">
           <span id="ordersTitle">Recent Live Orders</span>
@@ -446,21 +480,21 @@
         <div id="ordersList"><p class="muted">Loading orders...</p></div>
       </div>
 
-      <!-- SETTINGS & CREDENTIALS -->
+      <!-- SETTINGS & LISTENER CREDENTIALS -->
       <div class="grid-2">
         <div class="card">
-          <div class="card-title">UPI &amp; Webhook Settings</div>
+          <div class="card-title">Default Merchant &amp; UPI Settings</div>
           <form onsubmit="saveSettings(event)">
             <div style="margin-bottom:10px;">
               <label for="setBizName">Display Name (shown on Checkout)</label>
               <input id="setBizName" type="text" required />
             </div>
             <div style="margin-bottom:10px;">
-              <label for="setUpi">Your UPI ID (VPA — required for Live Mode)</label>
+              <label for="setUpi">Default UPI ID (VPA for Live Mode)</label>
               <input id="setUpi" type="text" placeholder="e.g. 9876543210@ybl" />
             </div>
             <div style="margin-bottom:14px;">
-              <label for="setWebhook">Webhook URL (receives POST on PAID in both Test &amp; Live)</label>
+              <label for="setWebhook">Default Webhook URL</label>
               <input id="setWebhook" type="url" placeholder="https://yourserver.com/paypulse-webhook" />
             </div>
             <button class="btn btn-primary" type="submit">Save Settings</button>
@@ -469,44 +503,201 @@
 
         <div class="card">
           <div class="card-title">
-            <span>API &amp; Listener Keys</span>
-            <span class="badge badge-test" id="activeKeyModePill">LIVE KEY</span>
+            <span>Android Listener &amp; Webhook</span>
+            <span class="badge badge-scope">DEVICE</span>
           </div>
-          <div style="margin-bottom:10px;">
-            <label id="activeApiKeyLabel">Live API Key (X-API-Key header)</label>
-            <div class="mono-box">
-              <span id="keyApi">-</span>
-              <button class="btn btn-sm btn-secondary" type="button" onclick="copyText(getActiveApiKey())">Copy</button>
-            </div>
-          </div>
-          <div style="margin-bottom:10px;">
+          <div style="margin-bottom:12px;">
             <label>Listener Device Key (paste in Android App)</label>
             <div class="mono-box">
               <span id="keyDevice">-</span>
               <button class="btn btn-sm btn-secondary" type="button" onclick="copyText(merchantData.device_key)">Copy</button>
             </div>
           </div>
-          <div>
-            <label>Webhook Signing Secret (HMAC-SHA256)</label>
+          <div style="margin-bottom:12px;">
+            <label>Default Webhook Signing Secret (HMAC-SHA256)</label>
             <div class="mono-box">
               <span id="keyWebhook">-</span>
               <button class="btn btn-sm btn-secondary" type="button" onclick="copyText(merchantData.webhook_secret)">Copy</button>
             </div>
           </div>
+          <p class="muted">Need a separate webhook or UPI ID for a specific app? Create a new Project and configure its overrides there.</p>
         </div>
       </div>
 
       <!-- API INTEGRATION -->
       <div class="card">
         <div class="card-title">
-          <span id="curlTitle">Developer API Quickstart (LIVE)</span>
+          <span id="curlTitle">Developer API Quickstart</span>
           <button class="btn btn-sm btn-secondary" onclick="copyCurl()">Copy cURL</button>
         </div>
-        <p class="muted">Same API URL for both modes — just swap <code>pk_test_...</code> and <code>pk_live_...</code> keys, exactly like Razorpay.</p>
+        <p class="muted">Use your generated <code>pp_test_...</code> or <code>pp_live_...</code> key from the downloaded JSON config.</p>
         <pre id="curlBox"></pre>
       </div>
     </section>
   </main>
+
+  <!-- MODAL: NEW PROJECT -->
+  <div id="newProjectModal" class="modal-backdrop hidden">
+    <div class="modal">
+      <div class="modal-head">
+        <div class="modal-title">Create New Project</div>
+        <button type="button" class="close-btn" onclick="closeModal('newProjectModal')">X</button>
+      </div>
+      <form onsubmit="submitNewProject(event)">
+        <div style="margin-bottom:12px;">
+          <label for="projName">Project Name</label>
+          <input id="projName" type="text" required minlength="2" placeholder="e.g. My SaaS Web App" />
+        </div>
+        <div style="margin-bottom:12px;">
+          <label for="projDesc">Description (optional)</label>
+          <input id="projDesc" type="text" placeholder="e.g. Production checkout for web & Android" />
+        </div>
+        <div style="margin-bottom:12px;">
+          <label for="projUpi">Project UPI ID Override (optional)</label>
+          <input id="projUpi" type="text" placeholder="Leave blank to use default merchant UPI ID" />
+        </div>
+        <div style="margin-bottom:12px;">
+          <label for="projWebhook">Project Webhook URL Override (optional)</label>
+          <input id="projWebhook" type="url" placeholder="https://api.myapp.com/webhooks/paypulse" />
+        </div>
+        <div style="margin-bottom:16px;">
+          <label for="projOrigins">Allowed Domains (optional, comma-separated)</label>
+          <input id="projOrigins" type="text" placeholder="myapp.com, localhost:3000" />
+        </div>
+        <div style="display:flex;gap:8px;justify-content:flex-end;">
+          <button type="button" class="btn btn-secondary" onclick="closeModal('newProjectModal')">Cancel</button>
+          <button type="submit" class="btn btn-lime" id="createProjectBtn">Create Project</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: CREATE SCOPED API KEY (Cloudflare / Firebase style) -->
+  <div id="createKeyModal" class="modal-backdrop hidden">
+    <div class="modal">
+      <div class="modal-head">
+        <div class="modal-title">Create Scoped API Key</div>
+        <button type="button" class="close-btn" onclick="closeModal('createKeyModal')">X</button>
+      </div>
+      <form onsubmit="submitCreateKey(event)">
+        <div style="margin-bottom:12px;">
+          <label for="keyNameInput">Key Name</label>
+          <input id="keyNameInput" type="text" required minlength="2" placeholder="e.g. Storefront Backend Production" />
+        </div>
+        <div class="grid-2" style="margin-bottom:12px;">
+          <div>
+            <label for="keyProjectInput">Project</label>
+            <select id="keyProjectInput" style="width:100%;" required></select>
+          </div>
+          <div>
+            <label for="keyModeInput">Environment Mode</label>
+            <select id="keyModeInput" style="width:100%;">
+              <option value="TEST">TEST (Unlimited Sandbox)</option>
+              <option value="LIVE">LIVE (Real UPI Payments)</option>
+            </select>
+          </div>
+        </div>
+        <div style="margin-bottom:12px;">
+          <label>Permissions (Scopes)</label>
+          <div class="scope-grid">
+            <label class="scope-opt">
+              <input type="checkbox" name="scope" value="orders:create" checked />
+              <div><strong>orders:create</strong><span>Create checkout links &amp; QR orders</span></div>
+            </label>
+            <label class="scope-opt">
+              <input type="checkbox" name="scope" value="orders:read" checked />
+              <div><strong>orders:read</strong><span>Read order status &amp; verification</span></div>
+            </label>
+            <label class="scope-opt">
+              <input type="checkbox" name="scope" value="orders:simulate" />
+              <div><strong>orders:simulate</strong><span>Trigger mock paid/fail in Test Mode</span></div>
+            </label>
+            <label class="scope-opt">
+              <input type="checkbox" name="scope" value="webhooks:read" />
+              <div><strong>webhooks:read</strong><span>Access webhook delivery metadata</span></div>
+            </label>
+          </div>
+        </div>
+        <div class="grid-2" style="margin-bottom:16px;">
+          <div>
+            <label for="keyExpiryInput">Expiration</label>
+            <select id="keyExpiryInput" style="width:100%;">
+              <option value="0">Never expires</option>
+              <option value="30">30 days</option>
+              <option value="90" selected>90 days</option>
+              <option value="365">1 year</option>
+            </select>
+          </div>
+          <div>
+            <label for="keyDomainsInput">Allowed Domains (optional)</label>
+            <input id="keyDomainsInput" type="text" placeholder="example.com" />
+          </div>
+        </div>
+        <div style="display:flex;gap:8px;justify-content:flex-end;">
+          <button type="button" class="btn btn-secondary" onclick="closeModal('createKeyModal')">Cancel</button>
+          <button type="submit" class="btn btn-lime" id="generateKeyBtn">Generate API Key</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: ONE-TIME SECRET REVEAL + JSON DOWNLOAD -->
+  <div id="revealKeyModal" class="modal-backdrop hidden">
+    <div class="modal">
+      <div class="modal-head">
+        <div class="modal-title">Save Your API Key</div>
+      </div>
+      <div class="warn-box">
+        This secret key is shown ONLY ONCE. We store only its SHA-256 hash on our servers. Copy it or download the JSON config file now before closing this window.
+      </div>
+      <label>Raw API Key (X-API-Key header)</label>
+      <div class="secret-box" id="revealedRawKey">-</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;">
+        <button type="button" class="btn btn-lime btn-sm" onclick="copyText(lastCreatedKey?.api_key)">Copy Key</button>
+        <button type="button" class="btn btn-primary btn-sm" onclick="downloadConfigJson()">Download JSON Config</button>
+      </div>
+      <label style="display:flex;align-items:center;gap:8px;cursor:pointer;margin-bottom:16px;font-weight:600;color:var(--text);">
+        <input type="checkbox" id="confirmSavedCheck" style="width:auto;" onchange="document.getElementById('doneRevealBtn').disabled = !this.checked" />
+        <span>I have copied this API key or downloaded the JSON config file.</span>
+      </label>
+      <button type="button" class="btn btn-secondary" style="width:100%;" id="doneRevealBtn" disabled onclick="closeRevealModal()">Done</button>
+    </div>
+  </div>
+
+  <!-- MODAL: SETTLE PLATFORM FEES -->
+  <div id="settleFeesModal" class="modal-backdrop hidden">
+    <div class="modal">
+      <div class="modal-head">
+        <div class="modal-title">Settle Platform Fees</div>
+        <button type="button" class="close-btn" onclick="closeModal('settleFeesModal')">X</button>
+      </div>
+      <div class="warn-box">
+        Unpaid fees from previous day(s) lock LIVE QR generation via API and Dashboard the next morning until settled.
+      </div>
+      <div style="margin-bottom:12px;">
+        <label>Total Fees Due</label>
+        <div style="font-size:26px;font-weight:800;color:var(--forest-950);" id="settleTotalVal">Rs 0.00</div>
+        <div class="muted" id="settleBreakdownVal">Today: Rs 0.00 • Overdue: Rs 0.00</div>
+      </div>
+      <div style="margin-bottom:14px;">
+        <label>Pay to PayPulse Platform UPI ID</label>
+        <div class="mono-box">
+          <span id="settlePlatformUpi">paypulse@upi</span>
+          <button type="button" class="btn btn-sm btn-secondary" onclick="copyText(document.getElementById('settlePlatformUpi').textContent)">Copy UPI</button>
+        </div>
+      </div>
+      <form onsubmit="submitSettleFees(event)">
+        <div style="margin-bottom:16px;">
+          <label for="settleUtrInput">Enter UPI UTR / Transaction Reference</label>
+          <input id="settleUtrInput" type="text" required minlength="6" placeholder="e.g. 435219876543" />
+        </div>
+        <div style="display:flex;gap:8px;justify-content:flex-end;">
+          <button type="button" class="btn btn-secondary" onclick="closeModal('settleFeesModal')">Cancel</button>
+          <button type="submit" class="btn btn-lime" id="confirmSettleBtn">Submit &amp; Unlock</button>
+        </div>
+      </form>
+    </div>
+  </div>
 
   <div class="toast" id="toast">Copied!</div>
 
@@ -518,6 +709,10 @@
     let authMode = "login";
     let activeMode = localStorage.getItem("pp_mode") === "TEST" ? "TEST" : "LIVE";
     let merchantData = null;
+    let projectsList = [];
+    let keysList = [];
+    let selectedProjectId = "";
+    let lastCreatedKey = null;
     let pollTimer = null;
 
     if (isAppAuthFlow) {
@@ -537,10 +732,8 @@
       navigator.clipboard.writeText(text).then(() => toast("Copied to clipboard!"));
     }
 
-    function getActiveApiKey() {
-      if (!merchantData) return "";
-      return activeMode === "TEST" ? (merchantData.test_api_key || "") : (merchantData.api_key || "");
-    }
+    function openModal(id) { document.getElementById(id).classList.remove("hidden"); }
+    function closeModal(id) { document.getElementById(id).classList.add("hidden"); }
 
     function setMode(mode) {
       activeMode = mode === "TEST" ? "TEST" : "LIVE";
@@ -562,7 +755,7 @@
       document.getElementById("ordersTitle").textContent = isTest ? "Recent Test Orders (Sandbox)" : "Recent Live Orders";
       document.getElementById("curlTitle").textContent = isTest ? "Developer API Quickstart (TEST MODE)" : "Developer API Quickstart (LIVE MODE)";
       const createBtn = document.getElementById("createOrderBtn");
-      createBtn.textContent = isTest ? "Generate Test Checkout Link ⚡" : "Generate Live UPI Link ⚡";
+      createBtn.textContent = isTest ? "Generate Test Checkout Link" : "Generate Live UPI Link";
       createBtn.className = "btn " + (isTest ? "btn-amber" : "btn-lime");
       document.getElementById("createdLinkBox").classList.add("hidden");
     }
@@ -573,13 +766,11 @@
       document.getElementById("tabRegister").classList.toggle("active", mode === "register");
       document.getElementById("nameGroup").classList.toggle("hidden", mode === "login");
       document.getElementById("authName").required = (mode === "register");
-      document.getElementById("authBtn").textContent = mode === "login" ? "Login to Dashboard" : "Create Free Account →";
+      document.getElementById("authBtn").textContent = mode === "login" ? "Login to Console" : "Create Developer Account";
       document.getElementById("authErr").textContent = "";
     }
 
-    if (new URLSearchParams(window.location.search).get("mode") === "register") {
-      switchAuthTab("register");
-    }
+    if (urlParams.get("mode") === "register") switchAuthTab("register");
 
     async function apiFetch(path, opts = {}) {
       const token = localStorage.getItem("pp_token");
@@ -602,11 +793,8 @@
         localStorage.setItem("pp_token", res.token);
         merchantData = res.merchant;
         toast(res.is_new ? "Account created with Google!" : "Signed in with Google!");
-        if (isAppAuthFlow) {
-          await completeAppHandoff();
-        } else {
-          await bootDashboard();
-        }
+        if (isAppAuthFlow) await completeAppHandoff();
+        else await bootDashboard();
       } catch (err) {
         errEl.textContent = err.message || "Google sign-in failed";
       }
@@ -629,15 +817,12 @@
             const container = document.getElementById("googleBtnContainer");
             container.innerHTML = "";
             window.google.accounts.id.renderButton(container, {
-              theme: "outline",
-              size: "large",
-              shape: "pill",
+              theme: "outline", size: "large", shape: "pill",
               width: Math.min(360, container.offsetWidth || 340),
               text: "continue_with"
             });
           } else if (tries < 25) {
-            tries++;
-            setTimeout(mount, 200);
+            tries++; setTimeout(mount, 200);
           } else {
             document.getElementById("googleFallbackBtn").classList.remove("hidden");
           }
@@ -659,8 +844,7 @@
         document.getElementById("appHandoffSection").classList.remove("hidden");
         const name = merchantData?.merchant_name || merchantData?.name || "Merchant";
         document.getElementById("handoffSub").textContent = `Signed in as ${name}. Opening PayPulse Android App automatically...`;
-        const link = document.getElementById("openAppDeepLink");
-        link.href = res.redirect_uri;
+        document.getElementById("openAppDeepLink").href = res.redirect_uri;
         setTimeout(() => { window.location.href = res.redirect_uri; }, 350);
       } catch (err) {
         toast(err.message || "Could not connect to app");
@@ -688,11 +872,8 @@
         const res = await apiFetch(endpoint, { method: "POST", body: JSON.stringify(body) });
         localStorage.setItem("pp_token", res.token);
         merchantData = res.merchant;
-        if (isAppAuthFlow) {
-          await completeAppHandoff();
-        } else {
-          await bootDashboard();
-        }
+        if (isAppAuthFlow) await completeAppHandoff();
+        else await bootDashboard();
       } catch (err) {
         errEl.textContent = err.message;
       }
@@ -715,21 +896,20 @@
       try {
         const res = await apiFetch("/v1/merchant/me");
         merchantData = res.merchant;
-        if (isAppAuthFlow) {
-          await completeAppHandoff();
-          return;
-        }
+        if (isAppAuthFlow) { await completeAppHandoff(); return; }
         document.getElementById("authSection").classList.add("hidden");
         document.getElementById("dashSection").classList.remove("hidden");
         document.getElementById("topbarRight").classList.remove("hidden");
         applyModeUI();
         renderMerchant();
+        await loadProjects();
+        await loadApiKeys();
         await loadOrders();
         clearInterval(pollTimer);
         pollTimer = setInterval(() => {
           loadOrders();
           refreshHeartbeat();
-        }, 8000);
+        }, 10000);
       } catch {
         logout();
       }
@@ -753,18 +933,68 @@
 
     function renderQuota() {
       const plan = merchantData.plan || "STARTER";
-      const used = Number(merchantData.daily_live_used || 0);
+      const used = Number(merchantData.daily_paid_live ?? merchantData.daily_live_used ?? 0);
       const limit = Number(merchantData.daily_live_limit ?? 10);
-      document.getElementById("planBadge").textContent = `${plan} PLAN • ${limit < 0 ? "UNLIMITED LIVE" : "FREE TIER"}`;
+      const todayFee = merchantData.today_fees_due || "0.00";
+      const overdueFee = merchantData.overdue_fees_due || "0.00";
+      const totalFee = merchantData.total_fees_due || "0.00";
+      const isLocked = Boolean(merchantData.is_account_locked);
+
+      document.getElementById("planBadge").textContent = `${plan} PLAN • ${limit < 0 ? "UNLIMITED LIVE (0% FEE)" : "10 FREE/DAY + TIERED FEE"}`;
       if (limit < 0) {
-        document.getElementById("quotaHeadline").textContent = `${used} Live Payments Today (∞ Unlimited)`;
+        document.getElementById("quotaHeadline").textContent = `${used} Paid Live Payments Today (Unlimited Free)`;
         document.getElementById("quotaFill").style.width = "100%";
+        document.getElementById("feeStrip").classList.add("hidden");
+        document.getElementById("overdueLockBanner").classList.add("hidden");
       } else {
-        document.getElementById("quotaHeadline").textContent = `${used} / ${limit} Free Live Payments Used Today`;
+        document.getElementById("quotaHeadline").textContent = used > limit
+          ? `${used} Paid Live Today (Tiered fee active after 10 free)`
+          : `${used} / ${limit} Free Paid Live Payments Today`;
         const pct = Math.min(100, Math.round((used / limit) * 100));
         const fill = document.getElementById("quotaFill");
         fill.style.width = pct + "%";
-        fill.style.background = used >= limit ? "#ef4444" : "var(--lime)";
+        fill.style.background = used >= limit ? "#f59e0b" : "var(--lime)";
+
+        document.getElementById("feeStrip").classList.remove("hidden");
+        document.getElementById("feeSummaryText").textContent = `Rs ${totalFee} due (Today: Rs ${todayFee} | Overdue: Rs ${overdueFee})`;
+        const totalNum = parseFloat(totalFee) || 0;
+        document.getElementById("btnOpenSettle").classList.toggle("hidden", totalNum <= 0);
+        document.getElementById("overdueLockBanner").classList.toggle("hidden", !isLocked);
+        if (isLocked) {
+          document.getElementById("overdueLockText").textContent =
+            `Account Paused: Settle Rs ${overdueFee} overdue platform fees (Total Rs ${totalFee}) to resume LIVE QR generation.`;
+        }
+      }
+    }
+
+    function openSettleFeesModal() {
+      if (!merchantData) return;
+      document.getElementById("settleTotalVal").textContent = "Rs " + (merchantData.total_fees_due || "0.00");
+      document.getElementById("settleBreakdownVal").textContent =
+        `Today: Rs ${merchantData.today_fees_due || "0.00"} • Overdue: Rs ${merchantData.overdue_fees_due || "0.00"}`;
+      document.getElementById("settlePlatformUpi").textContent = merchantData.platform_upi_id || "paypulse@upi";
+      document.getElementById("settleUtrInput").value = "";
+      openModal("settleFeesModal");
+    }
+
+    async function submitSettleFees(e) {
+      e.preventDefault();
+      const btn = document.getElementById("confirmSettleBtn");
+      const utr = document.getElementById("settleUtrInput").value.trim();
+      if (utr.length < 6) { toast("Enter a valid UTR reference."); return; }
+      btn.disabled = true;
+      try {
+        const res = await apiFetch("/v1/merchant/fees/settle", {
+          method: "POST",
+          body: JSON.stringify({ utr })
+        });
+        closeModal("settleFeesModal");
+        toast(`Settled Rs ${res.settled_amount || "0.00"}! Account unlocked.`);
+        await refreshHeartbeat();
+      } catch (err) {
+        toast(err.message);
+      } finally {
+        btn.disabled = false;
       }
     }
 
@@ -779,21 +1009,194 @@
         ? "Sandbox VPA: " + (merchantData.upi_id || "sandbox@paypulse")
         : (merchantData.upi_id ? "UPI: " + merchantData.upi_id : "Set your UPI ID below for Live Mode");
 
-      const activeKey = getActiveApiKey();
-      document.getElementById("activeKeyModePill").textContent = isTest ? "TEST KEY" : "LIVE KEY";
-      document.getElementById("activeApiKeyLabel").textContent = isTest ? "Test API Key (X-API-Key header)" : "Live API Key (X-API-Key header)";
-      document.getElementById("keyApi").textContent = activeKey || "-";
       document.getElementById("keyDevice").textContent = merchantData.device_key || "-";
       document.getElementById("keyWebhook").textContent = merchantData.webhook_secret || "-";
 
+      const placeholderKey = isTest ? "pp_test_YOUR_ONE_TIME_KEY" : "pp_live_YOUR_ONE_TIME_KEY";
       document.getElementById("curlBox").textContent =
 `curl -X POST ${API_BASE}/v1/orders \\
   -H "Content-Type: application/json" \\
-  -H "X-API-Key: ${activeKey}" \\
+  -H "X-API-Key: ${placeholderKey}" \\
   -d '{"amount": 499, "merchant_order_id": "ORD-101", "customer_name": "Rahul"}'`;
     }
 
     function copyCurl() { copyText(document.getElementById("curlBox").textContent); }
+
+    // PROJECTS
+    async function loadProjects() {
+      try {
+        const res = await apiFetch("/v1/projects");
+        projectsList = res.projects || [];
+        const sel = document.getElementById("projectSelect");
+        const keyProjSel = document.getElementById("keyProjectInput");
+        sel.innerHTML = `<option value="">All Projects (${projectsList.length})</option>` +
+          projectsList.map(p => `<option value="${p.id}">${escapeHtml(p.name)}</option>`).join("");
+        sel.value = selectedProjectId;
+        keyProjSel.innerHTML = projectsList.map(p => `<option value="${p.id}">${escapeHtml(p.name)}</option>`).join("");
+        if (selectedProjectId) keyProjSel.value = selectedProjectId;
+        document.getElementById("selectedProjectIdBadge").textContent = selectedProjectId || "ALL";
+      } catch {}
+    }
+
+    function onSelectProject(val) {
+      selectedProjectId = val || "";
+      document.getElementById("selectedProjectIdBadge").textContent = selectedProjectId || "ALL";
+      loadApiKeys();
+      loadOrders();
+    }
+
+    function openNewProjectModal() {
+      document.getElementById("projName").value = "";
+      document.getElementById("projDesc").value = "";
+      document.getElementById("projUpi").value = "";
+      document.getElementById("projWebhook").value = "";
+      document.getElementById("projOrigins").value = "";
+      openModal("newProjectModal");
+    }
+
+    async function submitNewProject(e) {
+      e.preventDefault();
+      const btn = document.getElementById("createProjectBtn");
+      btn.disabled = true;
+      try {
+        const res = await apiFetch("/v1/projects", {
+          method: "POST",
+          body: JSON.stringify({
+            name: document.getElementById("projName").value.trim(),
+            description: document.getElementById("projDesc").value.trim(),
+            upi_id: document.getElementById("projUpi").value.trim(),
+            webhook_url: document.getElementById("projWebhook").value.trim(),
+            allowed_origins: document.getElementById("projOrigins").value.trim()
+          })
+        });
+        selectedProjectId = res.project.id;
+        closeModal("newProjectModal");
+        toast("Project created!");
+        await loadProjects();
+        await loadApiKeys();
+        await loadOrders();
+      } catch (err) {
+        toast(err.message);
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    // SCOPED API KEYS
+    async function loadApiKeys() {
+      try {
+        const qs = selectedProjectId ? `?project_id=${encodeURIComponent(selectedProjectId)}` : "";
+        const res = await apiFetch("/v1/keys" + qs);
+        keysList = res.keys || [];
+        const activeCount = keysList.filter(k => k.status === "ACTIVE").length;
+        document.getElementById("statKeys").textContent = activeCount;
+        const container = document.getElementById("apiKeysList");
+        if (!keysList.length) {
+          container.innerHTML = `<p class="muted">No API keys created yet. Click <b>Create New API Key</b> to generate a scoped key with a downloadable JSON config.</p>`;
+          return;
+        }
+        const projMap = Object.fromEntries(projectsList.map(p => [p.id, p.name]));
+        container.innerHTML = keysList.map(k => {
+          const isRevoked = k.status !== "ACTIVE";
+          const modeBadge = k.mode === "TEST" ? '<span class="badge badge-test">TEST</span>' : '<span class="badge badge-live">LIVE</span>';
+          const statusBadge = isRevoked ? '<span class="badge badge-failed">REVOKED</span>' : '<span class="badge badge-paid">ACTIVE</span>';
+          const expText = k.expires_at ? ("Expires " + new Date(k.expires_at).toLocaleDateString("en-IN")) : "Never expires";
+          const usedText = k.last_used_at ? ("Last used " + new Date(k.last_used_at).toLocaleDateString("en-IN")) : "Never used";
+          const scopeTags = (k.scopes || []).map(s => `<span class="badge-scope">${escapeHtml(s)}</span>`).join(" ");
+          return `
+            <div class="key-row ${isRevoked ? 'revoked' : ''}">
+              <div>
+                <div style="font-weight:800;font-size:14px;display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                  <span>${escapeHtml(k.name)}</span> ${modeBadge} ${statusBadge}
+                </div>
+                <div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#0e4736;margin-top:3px;">
+                  ${escapeHtml(k.key_prefix)}
+                </div>
+                <div style="margin-top:5px;display:flex;gap:5px;flex-wrap:wrap;align-items:center;">
+                  ${scopeTags}
+                  <span class="muted">• ${escapeHtml(projMap[k.project_id] || k.project_id)} • ${expText} • ${usedText}</span>
+                </div>
+              </div>
+              <div>
+                ${isRevoked ? '' : `<button type="button" class="btn btn-sm btn-danger-light" onclick="revokeKey('${k.id}')">Revoke</button>`}
+              </div>
+            </div>
+          `;
+        }).join("");
+      } catch {}
+    }
+
+    function openCreateKeyModal() {
+      document.getElementById("keyNameInput").value = "";
+      document.getElementById("keyModeInput").value = activeMode;
+      document.getElementById("keyDomainsInput").value = "";
+      if (selectedProjectId) document.getElementById("keyProjectInput").value = selectedProjectId;
+      openModal("createKeyModal");
+    }
+
+    async function submitCreateKey(e) {
+      e.preventDefault();
+      const btn = document.getElementById("generateKeyBtn");
+      const scopes = Array.from(document.querySelectorAll('#createKeyModal input[name="scope"]:checked')).map(el => el.value);
+      if (!scopes.length) { toast("Select at least one permission scope."); return; }
+      btn.disabled = true;
+      try {
+        const res = await apiFetch("/v1/keys", {
+          method: "POST",
+          body: JSON.stringify({
+            name: document.getElementById("keyNameInput").value.trim(),
+            project_id: document.getElementById("keyProjectInput").value,
+            mode: document.getElementById("keyModeInput").value,
+            scopes,
+            expires_in_days: Number(document.getElementById("keyExpiryInput").value),
+            allowed_domains: document.getElementById("keyDomainsInput").value.trim()
+          })
+        });
+        lastCreatedKey = res;
+        closeModal("createKeyModal");
+        document.getElementById("revealedRawKey").textContent = res.api_key;
+        document.getElementById("confirmSavedCheck").checked = false;
+        document.getElementById("doneRevealBtn").disabled = true;
+        openModal("revealKeyModal");
+        await loadApiKeys();
+      } catch (err) {
+        toast(err.message);
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    function downloadConfigJson() {
+      if (!lastCreatedKey?.config_json) return;
+      const cfg = lastCreatedKey.config_json;
+      const slug = (cfg.project_name || "project").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "project";
+      const fileName = `paypulse-${slug}-${(cfg.mode || "test").toLowerCase()}.json`;
+      const blob = new Blob([JSON.stringify(cfg, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = fileName;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      toast("Downloaded " + fileName);
+    }
+
+    function closeRevealModal() {
+      lastCreatedKey = null;
+      document.getElementById("revealedRawKey").textContent = "-";
+      closeModal("revealKeyModal");
+    }
+
+    async function revokeKey(keyId) {
+      if (!confirm("Revoke this API key? Any app or server using it will stop working immediately.")) return;
+      try {
+        await apiFetch(`/v1/keys/${encodeURIComponent(keyId)}`, { method: "DELETE" });
+        toast("API key revoked!");
+        await loadApiKeys();
+      } catch (err) {
+        toast(err.message);
+      }
+    }
 
     async function saveSettings(e) {
       e.preventDefault();
@@ -831,6 +1234,7 @@
           method: "POST",
           body: JSON.stringify({
             mode: activeMode,
+            project_id: selectedProjectId || "",
             amount: Number(document.getElementById("ordAmount").value),
             customer_name: document.getElementById("ordCustomer").value.trim(),
             merchant_order_id: document.getElementById("ordRef").value.trim(),
@@ -839,7 +1243,7 @@
         });
         const payUrl = getCheckoutUrl(res.order_id);
         document.getElementById("createdModeTag").textContent = res.mode || activeMode;
-        document.getElementById("createdAmount").textContent = "₹" + res.amount;
+        document.getElementById("createdAmount").textContent = "Rs " + res.amount;
         document.getElementById("createdUrl").textContent = payUrl;
         document.getElementById("openCreatedUrl").href = payUrl;
         document.getElementById("createdLinkBox").classList.remove("hidden");
@@ -855,16 +1259,15 @@
 
     async function loadOrders() {
       try {
-        const res = await apiFetch(`/v1/merchant/orders?mode=${activeMode}`);
+        const qs = `mode=${activeMode}` + (selectedProjectId ? `&project_id=${encodeURIComponent(selectedProjectId)}` : "");
+        const res = await apiFetch(`/v1/merchant/orders?${qs}`);
         const orders = res.orders || [];
-        let vol = 0, paidCount = 0, pendCount = 0;
+        let vol = 0, paidCount = 0;
         for (const o of orders) {
           if (o.status === "PAID") { paidCount++; vol += parseFloat(o.final_amount || 0); }
-          else if (o.status === "PENDING") { pendCount++; }
         }
-        document.getElementById("statVolume").textContent = "₹" + vol.toFixed(2);
+        document.getElementById("statVolume").textContent = "Rs " + vol.toFixed(2);
         document.getElementById("statPaid").textContent = paidCount;
-        document.getElementById("statPending").textContent = pendCount;
 
         const list = document.getElementById("ordersList");
         if (!orders.length) {
@@ -880,10 +1283,10 @@
             <div class="order-row">
               <div>
                 <div style="font-weight:800;font-size:15px;">
-                  ₹${o.final_amount} <span class="badge ${badgeClass}" style="margin-left:6px;">${o.status}</span>${testTag}
+                  Rs ${o.final_amount} <span class="badge ${badgeClass}" style="margin-left:6px;">${o.status}</span>${testTag}
                 </div>
                 <div class="muted">
-                  ${o.id}${o.merchant_order_id ? " • " + o.merchant_order_id : ""}${o.customer_name ? " • " + o.customer_name : ""} • ${dt}
+                  ${o.id}${o.merchant_order_id ? " • " + escapeHtml(o.merchant_order_id) : ""}${o.customer_name ? " • " + escapeHtml(o.customer_name) : ""} • ${dt}
                 </div>
               </div>
               <div style="display:flex;gap:6px;">
@@ -894,6 +1297,12 @@
           `;
         }).join("");
       } catch {}
+    }
+
+    function escapeHtml(str) {
+      return String(str || "").replace(/[&<>"']/g, s => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[s]));
     }
 
     initGoogleSignIn();
